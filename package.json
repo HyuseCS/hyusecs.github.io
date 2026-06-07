@@ -12,10 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.9",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^6.3.3",
     "firebase": "^12.13.0",
-    "firebase-tools": "^15.18.0",
-    "tailwindcss": "^4.1.18"
+    "firebase-tools": "^13.13.3",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^6.0.3"
   }
 }

@@ -30,31 +30,77 @@ try {
   console.error("Error fetching projects from Firestore:", error);
   projects = [];
 }
+
+// Chunk projects into pages of 4
+const chunkedProjects = [];
+for (let i = 0; i < projects.length; i += 4) {
+  chunkedProjects.push(projects.slice(i, i + 4));
+}
 ---
 
-<section id="projects" class="min-h-[calc(100vh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
-  <div class="p-5 md:p-8 py-12 md:py-16 flex-grow flex flex-col justify-center items-center">
-    <div class="max-w-6xl w-full">
-      <div class="flex gap-2 text-binary-green mb-6 md:mb-8 text-sm sm:text-base animate-on-scroll">
+<section id="projects" class="min-h-[calc(100vh-4rem-30px)] flex flex-col justify-start border-b border-system-border bg-obsidian overflow-hidden">
+  <div class="p-5 md:p-8 pt-20 md:pt-24 pb-8 md:pb-12 flex-grow flex flex-col items-center">
+    <div class="max-w-6xl w-full relative">
+      <!-- Breadcrumb Header - Moved higher -->
+      <div class="flex gap-2 text-binary-green mb-8 md:mb-12 text-sm sm:text-base animate-on-scroll">
         <span class="font-bold" aria-hidden="true">❯</span>
         <span class="text-text-muted break-all">ls -la /opt/deployed_projects</span>
       </div>
       
       <h2 class="sr-only">Projects</h2>
       
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-        {projects.map((p) => (
-          <ProjectCard 
-            title={p.title}
-            date={p.date}
-            description={p.description}
-            tags={p.tags}
-            repoUrl={p.repoUrl}
-            liveUrl={p.liveUrl}
-            hasLiveUrl={p.hasLiveUrl}
-            staggerClass={p.staggerClass}
-          />
-        ))}
+      <div class="relative">
+        <!-- Navigation Arrows -->
+        {projects.length > 4 && (
+          <>
+            <button 
+              id="prev-projects" 
+              class="absolute -left-4 md:-left-12 top-1/2 -translate-y-1/2 z-20 p-2 text-text-dim hover:text-binary-green transition-colors cursor-pointer disabled:opacity-0 disabled:cursor-default"
+              aria-label="Previous page"
+              disabled
+            >
+              <span class="text-2xl md:text-4xl font-mono">❮</span>
+            </button>
+            <button 
+              id="next-projects" 
+              class="absolute -right-4 md:-right-12 top-1/2 -translate-y-1/2 z-20 p-2 text-text-dim hover:text-binary-green transition-colors cursor-pointer disabled:opacity-0 disabled:cursor-default"
+              aria-label="Next page"
+            >
+              <span class="text-2xl md:text-4xl font-mono">❯</span>
+            </button>
+          </>
+        )}
+
+        <div id="projects-carousel" class="overflow-hidden">
+          <div 
+            id="projects-track" 
+            class="flex transition-transform duration-500 ease-out"
+            data-total-pages={chunkedProjects.length}
+          >
+            {chunkedProjects.map((chunk, pageIndex) => (
+              <div class="min-w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 px-1 pt-2 pb-2">
+                {chunk.map((p, i) => (
+                  <ProjectCard 
+                    title={p.title}
+                    date={p.date}
+                    description={p.description}
+                    tags={p.tags}
+                    repoUrl={p.repoUrl}
+                    liveUrl={p.liveUrl}
+                    hasLiveUrl={p.hasLiveUrl}
+                    staggerClass={p.staggerClass}
+                  />
+                ))}
+                {/* Filler tiles to maintain 2x2 shape if chunk is partial */}
+                {chunk.length < 4 && Array.from({ length: 4 - chunk.length }).map(() => (
+                  <div class="hidden md:block opacity-0 pointer-events-none" aria-hidden="true">
+                    <ProjectCard title="" date="" description="" tags={[]} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
       
       {projects.length === 0 && (
@@ -64,6 +110,107 @@ try {
           </p>
         </div>
       )}
+
+      <!-- Page Indicator -->
+      {chunkedProjects.length > 1 && (
+        <div class="mt-8 flex justify-center gap-2">
+          {chunkedProjects.map((_, i) => (
+            <div 
+              class={`w-2 h-2 border border-system-border transition-colors duration-300 ${i === 0 ? 'bg-binary-green' : 'bg-transparent'}`}
+              data-page-dot={i}
+            ></div>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('projects-track');
+    const prevBtn = document.getElementById('prev-projects') as HTMLButtonElement;
+    const nextBtn = document.getElementById('next-projects') as HTMLButtonElement;
+    const dots = document.querySelectorAll('[data-page-dot]');
+    
+    if (!track || !prevBtn || !nextBtn) return;
+
+    let currentPage = 0;
+    const totalPages = parseInt(track.dataset.totalPages || '1');
+
+    const updateCarousel = () => {
+      // Move track
+      track.style.transform = `translateX(-${currentPage * 100}%)`;
+      
+      // Update buttons
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === totalPages - 1;
+      
+      // Update dots
+      dots.forEach((dot, i) => {
+        if (i === currentPage) {
+          dot.classList.add('bg-binary-green');
+          dot.classList.remove('bg-transparent');
+        } else {
+          dot.classList.remove('bg-binary-green');
+          dot.classList.add('bg-transparent');
+        }
+      });
+
+      // Re-trigger scroll animations for the new page
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      track.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    };
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 0) {
+        currentPage--;
+        updateCarousel();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages - 1) {
+        currentPage++;
+        updateCarousel();
+      }
+    });
+
+    // Touch support for swiping
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleGesture();
+    }, { passive: true });
+
+    const handleGesture = () => {
+      if (touchEndX < touchStartX - 50) {
+        // Swipe left
+        if (currentPage < totalPages - 1) {
+          currentPage++;
+          updateCarousel();
+        }
+      }
+      if (touchEndX > touchStartX + 50) {
+        // Swipe right
+        if (currentPage > 0) {
+          currentPage--;
+          updateCarousel();
+        }
+      }
+    };
+  });
+</script>
