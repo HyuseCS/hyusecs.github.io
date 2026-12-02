@@ -98,7 +98,7 @@
     tools: document.getElementById('list-tools')
   };
 
-  let currentSkills = [];
+  let currentSkills: any[] = [];
 
   async function fetchSkills() {
     if (loadingEl) loadingEl.classList.remove('hidden');
@@ -138,7 +138,7 @@
     });
 
     currentSkills.forEach(skill => {
-      const list = lists[skill.category];
+      const list = lists[skill.category as keyof typeof lists];
       if (!list) return;
 
       const clone = template.content.cloneNode(true) as HTMLElement;
@@ -160,7 +160,7 @@
     container.classList.remove('hidden');
   }
 
-  function openModal(skill = null) {
+  function openModal(skill: any = null) {
     const titleEl = document.getElementById('s-modal-title');
     const idInput = document.getElementById('skill-id') as HTMLInputElement;
     
@@ -179,7 +179,7 @@
     modal?.classList.remove('hidden');
   }
 
-  async function deleteSkill(id) {
+  async function deleteSkill(id: string) {
     if (confirm('Are you sure you want to DECOMMISSION this skill module?')) {
       await deleteDoc(doc(db, 'skills', id));
       fetchSkills();

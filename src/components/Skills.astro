@@ -1,31 +1,25 @@
 ---
 import { db } from '../lib/firebase/client';
-import { collection, getDocs, query, orderBy } from 'firebase/firestore';
+import { collection, getDocs, query, type DocumentData } from 'firebase/firestore';
 
-let languagesSkills = [];
-let frameworksSkills = [];
-let toolsSkills = [];
+let allSkills: DocumentData[] = [];
 
 try {
   if (import.meta.env.PUBLIC_FIREBASE_API_KEY) {
     const skillsCol = collection(db, 'skills');
     const skillsQuery = query(skillsCol);
     const snapshot = await getDocs(skillsQuery);
-    
+
     if (!snapshot.empty) {
-      const allSkills = snapshot.docs.map(doc => doc.data());
-      
+      allSkills = snapshot.docs.map(doc => doc.data()).filter(s => s.name);
+
       // Sort: Primary first, then Familiar, both alphabetical by name
-      allSkills.sort((a: any, b: any) => {
+      allSkills.sort((a, b) => {
         if (a.level === b.level) {
-          return a.name.localeCompare(b.name);
+          return String(a.name).localeCompare(String(b.name));
         }
         return a.level === 'primary' ? -1 : 1;
       });
-
-      languagesSkills = allSkills.filter(s => s.category === 'languages');
-      frameworksSkills = allSkills.filter(s => s.category === 'frameworks');
-      toolsSkills = allSkills.filter(s => s.category === 'tools');
     }
   }
 } catch (error) {
@@ -42,144 +36,82 @@ function getStatusString(category: string) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-function getRandomProficiency(level: string) {
-  // Primary: 85-98%, Familiar: 60-75%
-  if (level === 'primary') {
-    return Math.floor(Math.random() * 13) + 85 + '%';
-  }
-  return Math.floor(Math.random() * 15) + 60 + '%';
-}
-
-const categoryIcons = {
-  languages: '󰗊',
-  frameworks: '󱔎',
-  tools: '󱖩'
-};
+const groups = [
+  { key: 'languages', title: 'Languages_Core', stagger: 'stagger-1' },
+  { key: 'frameworks', title: 'Framework_Runtime', stagger: 'stagger-2' },
+  { key: 'tools', title: 'Tools_And_Protocols', stagger: 'stagger-3' }
+].map((g) => ({ ...g, skills: allSkills.filter((s) => s.category === g.key) })).filter((g) => g.skills.length > 0);
 ---
 
-<section id="skills" class="min-h-[calc(100vh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
-  <div class="p-5 md:p-8 py-12 md:py-16 flex-grow flex flex-col justify-center items-center">
+<section id="skills" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
+  <div class="px-5 md:px-8 py-16 md:py-24 flex-grow flex flex-col justify-center items-center">
     <div class="max-w-6xl w-full">
-      <div class="flex gap-2 text-binary-green mb-10 md:mb-12 text-sm sm:text-base animate-on-scroll">
-        <span class="font-bold" aria-hidden="true">❯</span>
-        <span class="text-text-muted break-all">systemctl status technical-proficiency.service</span>
+      <div class="mb-10 md:mb-12 space-y-4 animate-on-scroll">
+        <p class="flex gap-2 text-sm sm:text-base">
+          <span class="font-bold text-binary-green" aria-hidden="true">❯</span>
+          <span class="text-text-muted break-all">systemctl status technical-proficiency.service</span>
+        </p>
+        <h2 class="text-text-primary text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tighter leading-none">Tech stack</h2>
       </div>
 
-      <h2 class="sr-only">Technical Skills</h2>
-
-      <div class="pl-0 sm:pl-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-x-12 md:gap-y-20">
-        <!-- Languages -->
-        {languagesSkills.length > 0 && (
-          <div class="space-y-6 animate-on-scroll stagger-1">
-            <div class="flex items-center justify-between border-b border-system-border pb-2 group/header">
-              <div class="flex items-center gap-3">
-                <span class="text-binary-green font-mono text-lg">{categoryIcons.languages}</span>
-                <h3 class="text-caution-yellow text-xs sm:text-sm font-bold uppercase tracking-[0.3em]">Languages_Core</h3>
+      {groups.length === 0 ? (
+        <p class="text-text-dim text-sm border border-dashed border-system-border bg-layer-1 py-12 text-center">[ No skills loaded ]</p>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-x-12 md:gap-y-16">
+          {groups.map((group) => (
+            <div class={`space-y-5 animate-on-scroll ${group.stagger}`}>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-system-border pb-3 group/header">
+                <h3 class="flex items-center gap-2 text-caution-yellow text-sm font-bold uppercase tracking-[0.1em]">
+                  <span class="text-binary-green" aria-hidden="true">//</span>{group.title}
+                </h3>
+                <span class="text-xs text-text-dim group-hover/header:text-binary-green transition-colors">[ {getStatusString(group.key)} ]</span>
               </div>
-              <span class="text-[9px] text-text-dim font-mono group-hover/header:text-binary-green transition-colors">[ {getStatusString('languages')} ]</span>
+              <ul class="grid grid-cols-1 gap-3">
+                {group.skills.map((skill) => (
+                  <li class="group flex flex-col gap-1.5">
+                    <div class="flex justify-between items-baseline gap-3 text-sm">
+                      <span class="text-text-muted group-hover:text-binary-green transition-colors min-w-0 [overflow-wrap:break-word]">{skill.name}</span>
+                      <span class={`text-xs uppercase font-bold shrink-0 ${skill.level === 'primary' ? 'text-binary-green' : 'text-text-dim'}`}>{skill.level}</span>
+                    </div>
+                    <div class="h-1 w-full bg-layer-2 border border-system-border overflow-hidden" aria-hidden="true">
+                      <div class={`skill-bar h-full origin-left transition-transform duration-1000 ease-out ${skill.level === 'primary' ? 'bg-binary-green' : 'bg-text-dim/50'}`} style={`--level: ${skill.level === 'primary' ? 1 : 0.5}`}></div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div class="grid grid-cols-1 gap-4">
-              {languagesSkills.map(skill => (
-                <div class="group flex flex-col gap-1.5">
-                  <div class="flex justify-between items-center text-xs sm:text-sm">
-                    <span class="text-text-muted group-hover:text-binary-green transition-colors">{skill.name}</span>
-                    <span class={`text-[10px] uppercase font-bold ${skill.level === 'primary' ? 'text-binary-green' : 'text-text-dim'}`}>{skill.level}</span>
-                  </div>
-                  <div class="h-1 w-full bg-layer-2 border border-system-border overflow-hidden">
-                    <div 
-                      class={`h-full proficiency-bar-fill ${skill.level === 'primary' ? 'bg-binary-green' : 'bg-text-dim/50'} w-0 transition-all duration-1000 ease-out`}
-                      data-level={getRandomProficiency(skill.level)}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <!-- Frameworks -->
-        {frameworksSkills.length > 0 && (
-          <div class="space-y-6 animate-on-scroll stagger-2">
-            <div class="flex items-center justify-between border-b border-system-border pb-2 group/header">
-              <div class="flex items-center gap-3">
-                <span class="text-binary-green font-mono text-lg">{categoryIcons.frameworks}</span>
-                <h3 class="text-caution-yellow text-xs sm:text-sm font-bold uppercase tracking-[0.3em]">Framework_Runtime</h3>
-              </div>
-              <span class="text-[9px] text-text-dim font-mono group-hover/header:text-binary-green transition-colors">[ {getStatusString('frameworks')} ]</span>
-            </div>
-            <div class="grid grid-cols-1 gap-4">
-              {frameworksSkills.map(skill => (
-                <div class="group flex flex-col gap-1.5">
-                  <div class="flex justify-between items-center text-xs sm:text-sm">
-                    <span class="text-text-muted group-hover:text-binary-green transition-colors">{skill.name}</span>
-                    <span class={`text-[10px] uppercase font-bold ${skill.level === 'primary' ? 'text-binary-green' : 'text-text-dim'}`}>{skill.level}</span>
-                  </div>
-                  <div class="h-1 w-full bg-layer-2 border border-system-border overflow-hidden">
-                    <div 
-                      class={`h-full proficiency-bar-fill ${skill.level === 'primary' ? 'bg-binary-green' : 'bg-text-dim/50'} w-0 transition-all duration-1000 ease-out`}
-                      data-level={getRandomProficiency(skill.level)}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <!-- Tools -->
-        {toolsSkills.length > 0 && (
-          <div class="space-y-6 animate-on-scroll stagger-3">
-            <div class="flex items-center justify-between border-b border-system-border pb-2 group/header">
-              <div class="flex items-center gap-3">
-                <span class="text-binary-green font-mono text-lg">{categoryIcons.tools}</span>
-                <h3 class="text-caution-yellow text-xs sm:text-sm font-bold uppercase tracking-[0.3em]">Tools_And_Protocols</h3>
-              </div>
-              <span class="text-[9px] text-text-dim font-mono group-hover/header:text-binary-green transition-colors">[ {getStatusString('tools')} ]</span>
-            </div>
-            <div class="grid grid-cols-1 gap-4">
-              {toolsSkills.map(skill => (
-                <div class="group flex flex-col gap-1.5">
-                  <div class="flex justify-between items-center text-xs sm:text-sm">
-                    <span class="text-text-muted group-hover:text-binary-green transition-colors">{skill.name}</span>
-                    <span class={`text-[10px] uppercase font-bold ${skill.level === 'primary' ? 'text-binary-green' : 'text-text-dim'}`}>{skill.level}</span>
-                  </div>
-                  <div class="h-1 w-full bg-layer-2 border border-system-border overflow-hidden">
-                    <div 
-                      class={`h-full proficiency-bar-fill ${skill.level === 'primary' ? 'bg-binary-green' : 'bg-text-dim/50'} w-0 transition-all duration-1000 ease-out`}
-                      data-level={getRandomProficiency(skill.level)}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
 
     </div>
   </div>
 </section>
 
+<style>
+  .skill-bar {
+    transform: scaleX(var(--level));
+  }
+
+  :global(.js) .skill-bar:not(.is-on) {
+    transform: scaleX(0);
+  }
+</style>
+
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const section = document.getElementById('skills');
-    const bars = section?.querySelectorAll('.proficiency-bar-fill');
+    const bars = section?.querySelectorAll<HTMLElement>('.skill-bar');
 
     if (!section || !bars) return;
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          bars.forEach((bar, index) => {
-            const htmlBar = bar as HTMLElement;
-            const targetWidth = htmlBar.getAttribute('data-level') || '0%';
-            setTimeout(() => {
-              htmlBar.style.width = targetWidth;
-            }, 300 + (index * 50));
-          });
-          observer.unobserve(section);
-        }
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      bars.forEach((bar, index) => {
+        bar.style.transitionDelay = `${300 + index * 50}ms`;
+        bar.classList.add('is-on');
       });
+      observer.disconnect();
     }, { threshold: 0.1 });
 
     observer.observe(section);

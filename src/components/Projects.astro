@@ -1,9 +1,9 @@
 ---
 import ProjectCard from './ProjectCard.astro';
 import { db } from '../lib/firebase/client';
-import { collection, getDocs, query, orderBy } from 'firebase/firestore';
+import { collection, getDocs, query, orderBy, type DocumentData } from 'firebase/firestore';
 
-let projects = [];
+let projects: DocumentData[] = [];
 
 try {
   // Only attempt Firestore fetch if we have the config
@@ -11,14 +11,14 @@ try {
     const projectsCol = collection(db, 'projects');
     const projectsQuery = query(projectsCol, orderBy('order', 'asc'));
     const projectsSnapshot = await getDocs(projectsQuery);
-    
+
     if (!projectsSnapshot.empty) {
       projects = projectsSnapshot.docs
         .map(doc => ({
           id: doc.id,
           ...doc.data()
         }))
-        .filter((p: any) => p.type === 'project' || !p.type);
+        .filter((p: DocumentData) => p.type === 'project' || !p.type);
     } else {
       console.warn("Firestore 'projects' collection is empty.");
       projects = [];
@@ -32,93 +32,65 @@ try {
 }
 
 // Chunk projects into pages of 4
-const chunkedProjects = [];
+const chunkedProjects: DocumentData[][] = [];
 for (let i = 0; i < projects.length; i += 4) {
   chunkedProjects.push(projects.slice(i, i + 4));
 }
 ---
 
-<section id="projects" class="min-h-[calc(100vh-4rem-30px)] flex flex-col justify-start border-b border-system-border bg-obsidian overflow-hidden">
-  <div class="p-5 md:p-8 pt-20 md:pt-24 pb-8 md:pb-12 flex-grow flex flex-col items-center">
-    <div class="max-w-6xl w-full relative">
-      <!-- Breadcrumb Header - Moved higher -->
-      <div class="flex gap-2 text-binary-green mb-8 md:mb-12 text-sm sm:text-base animate-on-scroll">
-        <span class="font-bold" aria-hidden="true">❯</span>
-        <span class="text-text-muted break-all">ls -la /opt/deployed_projects</span>
-      </div>
-      
-      <h2 class="sr-only">Projects</h2>
-      
-      <div class="relative">
-        <!-- Navigation Arrows -->
-        {projects.length > 4 && (
-          <>
-            <button 
-              id="prev-projects" 
-              class="absolute -left-4 md:-left-12 top-1/2 -translate-y-1/2 z-20 p-2 text-text-dim hover:text-binary-green transition-colors cursor-pointer disabled:opacity-0 disabled:cursor-default"
-              aria-label="Previous page"
-              disabled
-            >
-              <span class="text-2xl md:text-4xl font-mono">❮</span>
-            </button>
-            <button 
-              id="next-projects" 
-              class="absolute -right-4 md:-right-12 top-1/2 -translate-y-1/2 z-20 p-2 text-text-dim hover:text-binary-green transition-colors cursor-pointer disabled:opacity-0 disabled:cursor-default"
-              aria-label="Next page"
-            >
-              <span class="text-2xl md:text-4xl font-mono">❯</span>
-            </button>
-          </>
-        )}
+<section id="projects" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
+  <div class="px-5 md:px-8 py-16 md:py-24 flex-grow flex flex-col justify-center items-center">
+    <div class="max-w-6xl w-full">
+      <div class="mb-8 md:mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 animate-on-scroll">
+        <div class="space-y-4 min-w-0">
+          <p class="flex gap-2 text-sm sm:text-base">
+            <span class="font-bold text-binary-green" aria-hidden="true">❯</span>
+            <span class="text-text-muted break-all">ls -la /opt/deployed_projects</span>
+          </p>
+          <h2 class="text-text-primary text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tighter leading-none">Projects</h2>
+        </div>
 
-        <div id="projects-carousel" class="overflow-hidden">
-          <div 
-            id="projects-track" 
-            class="flex transition-transform duration-500 ease-out"
-            data-total-pages={chunkedProjects.length}
-          >
-            {chunkedProjects.map((chunk, pageIndex) => (
-              <div class="min-w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 px-1 pt-2 pb-2">
-                {chunk.map((p, i) => (
-                  <ProjectCard 
-                    title={p.title}
-                    date={p.date}
-                    description={p.description}
-                    tags={p.tags}
-                    repoUrl={p.repoUrl}
-                    liveUrl={p.liveUrl}
-                    hasLiveUrl={p.hasLiveUrl}
-                    staggerClass={p.staggerClass}
-                  />
-                ))}
-                {/* Filler tiles to maintain 2x2 shape if chunk is partial */}
-                {chunk.length < 4 && Array.from({ length: 4 - chunk.length }).map(() => (
-                  <div class="hidden md:block opacity-0 pointer-events-none" aria-hidden="true">
-                    <ProjectCard title="" date="" description="" tags={[]} />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
+        <div id="projects-controls" class="flex items-center gap-3" hidden>
+          <button id="prev-projects" type="button" class="inline-flex items-center justify-center w-12 h-12 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer" aria-label="Previous projects" aria-controls="projects-track" disabled>
+            <span aria-hidden="true">❮</span>
+          </button>
+          <p id="projects-status" class="min-w-16 text-center text-sm text-text-dim" aria-live="polite"></p>
+          <button id="next-projects" type="button" class="inline-flex items-center justify-center w-12 h-12 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer" aria-label="Next projects" aria-controls="projects-track">
+            <span aria-hidden="true">❯</span>
+          </button>
         </div>
       </div>
-      
-      {projects.length === 0 && (
-        <div class="text-center py-20 border border-dashed border-system-border bg-layer-1">
-          <p class="text-text-dim font-mono text-sm uppercase tracking-[0.3em] animate-pulse">
+
+      {projects.length === 0 ? (
+        <div class="text-center py-20 px-4 border border-dashed border-system-border bg-layer-1">
+          <p class="text-text-dim text-sm uppercase">
             [ ERROR: NO_DEPLOYED_PROJECTS_FOUND ]
           </p>
         </div>
-      )}
-
-      <!-- Page Indicator -->
-      {chunkedProjects.length > 1 && (
-        <div class="mt-8 flex justify-center gap-2">
-          {chunkedProjects.map((_, i) => (
-            <div 
-              class={`w-2 h-2 border border-system-border transition-colors duration-300 ${i === 0 ? 'bg-binary-green' : 'bg-transparent'}`}
-              data-page-dot={i}
-            ></div>
+      ) : (
+        <div
+          id="projects-track"
+          class="relative flex items-start gap-4 md:gap-0 overflow-x-auto overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-5 px-5 scroll-px-5 md:mx-0 md:px-0 md:scroll-px-0 focus-visible:outline-offset-[-2px]"
+          tabindex="0"
+          role="region"
+          aria-label="Projects, scroll sideways for more"
+        >
+          {chunkedProjects.map((chunk) => (
+            <div class="contents md:grid md:grid-cols-2 md:gap-6 lg:gap-10 md:w-full md:shrink-0 md:snap-start md:p-1">
+              {chunk.map((p) => (
+                <ProjectCard
+                  title={p.title}
+                  date={p.date}
+                  description={p.description}
+                  tags={p.tags}
+                  repoUrl={p.repoUrl}
+                  liveUrl={p.liveUrl}
+                  hasLiveUrl={p.hasLiveUrl}
+                  staggerClass={p.staggerClass}
+                  className="w-[85%] only:w-full shrink-0 snap-start md:w-auto md:shrink md:snap-align-none"
+                />
+              ))}
+            </div>
           ))}
         </div>
       )}
@@ -127,90 +99,50 @@ for (let i = 0; i < projects.length; i += 4) {
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('projects-track');
-    const prevBtn = document.getElementById('prev-projects') as HTMLButtonElement;
-    const nextBtn = document.getElementById('next-projects') as HTMLButtonElement;
-    const dots = document.querySelectorAll('[data-page-dot]');
-    
-    if (!track || !prevBtn || !nextBtn) return;
+  const track = document.getElementById('projects-track');
+  const controls = document.getElementById('projects-controls');
+  const prevBtn = document.getElementById('prev-projects') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('next-projects') as HTMLButtonElement | null;
+  const status = document.getElementById('projects-status');
 
-    let currentPage = 0;
-    const totalPages = parseInt(track.dataset.totalPages || '1');
+  if (track && controls && prevBtn && nextBtn && status) {
+    const stops = () => Array.from(track.children).flatMap((page) =>
+      getComputedStyle(page).display === 'contents' ? Array.from(page.children) : [page]
+    ) as HTMLElement[];
 
-    const updateCarousel = () => {
-      // Move track
-      track.style.transform = `translateX(-${currentPage * 100}%)`;
-      
-      // Update buttons
-      prevBtn.disabled = currentPage === 0;
-      nextBtn.disabled = currentPage === totalPages - 1;
-      
-      // Update dots
-      dots.forEach((dot, i) => {
-        if (i === currentPage) {
-          dot.classList.add('bg-binary-green');
-          dot.classList.remove('bg-transparent');
-        } else {
-          dot.classList.remove('bg-binary-green');
-          dot.classList.add('bg-transparent');
-        }
-      });
-
-      // Re-trigger scroll animations for the new page
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      }, { threshold: 0.1 });
-
-      track.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    const current = (list: HTMLElement[]) => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= max - 1) return list.length - 1;
+      const x = track.scrollLeft + list[0].offsetLeft;
+      return list.reduce((best, el, i) => Math.abs(el.offsetLeft - x) < Math.abs(list[best].offsetLeft - x) ? i : best, 0);
     };
 
-    prevBtn.addEventListener('click', () => {
-      if (currentPage > 0) {
-        currentPage--;
-        updateCarousel();
-      }
-    });
-
-    nextBtn.addEventListener('click', () => {
-      if (currentPage < totalPages - 1) {
-        currentPage++;
-        updateCarousel();
-      }
-    });
-
-    // Touch support for swiping
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    track.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    track.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleGesture();
-    }, { passive: true });
-
-    const handleGesture = () => {
-      if (touchEndX < touchStartX - 50) {
-        // Swipe left
-        if (currentPage < totalPages - 1) {
-          currentPage++;
-          updateCarousel();
-        }
-      }
-      if (touchEndX > touchStartX + 50) {
-        // Swipe right
-        if (currentPage > 0) {
-          currentPage--;
-          updateCarousel();
-        }
-      }
+    const update = () => {
+      const list = stops();
+      const max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 1 || list.length < 2;
+      const text = `${current(list) + 1} / ${list.length}`;
+      if (status.textContent !== text) status.textContent = text;
+      prevBtn.disabled = track.scrollLeft <= 1;
+      nextBtn.disabled = track.scrollLeft >= max - 1;
     };
-  });
+
+    const go = (step: number) => {
+      const list = stops();
+      const target = list[Math.min(list.length - 1, Math.max(0, current(list) + step))];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: target.offsetLeft - list[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+
+    let frame = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
 </script>
