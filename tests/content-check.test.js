@@ -55,7 +55,7 @@ test('case 3: radius.md with string order fails check and names order', async ()
 
 test('case 4: radius.md with extra titel key fails check and names titel', async () => {
   const dir = makeTempSite();
-  edit(dir, RADIUS, 'order: 1\n', 'order: 0\ntitel: x\n');
+  edit(dir, RADIUS, 'order: 1\n', 'order: 1\ntitel: x\n');
   await rejects(dir, ['check'], ['titel']);
 }, TIMEOUT);
 

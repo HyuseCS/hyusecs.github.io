@@ -12,7 +12,7 @@ All content is in files. Edit a file, then commit it.
 | `src/content/experience/*.md` | One job per file |
 | `src/content/education/*.md` | One school per file |
 | `src/content/skills.yaml` | All skills, one key per skill |
-| `src/content/site.yaml` | Contact details, résumé link and status, under the `site` key |
+| `src/content/site.yaml` | Contact details, résumé link, status and ongoing project, under the `site` key |
 
 Each `.md` file has fields between `---` lines at the top, then a body. The body is shown as plain text. Line breaks are kept. Markdown syntax is not rendered.
 
@@ -27,4 +27,4 @@ bunx astro check
 bun run build
 ```
 
-Both must pass with no errors. An error names the file and the field to fix.
+Both must pass with no errors. An error names the file, and the field when there is one.
