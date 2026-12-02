@@ -1,24 +1,28 @@
 ---
 import { getSystemConfig } from '../lib/firebase/config';
 import { db } from '../lib/firebase/client';
-import { collection, getDocs, query, where, orderBy, limit } from 'firebase/firestore';
+import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 
 const config = await getSystemConfig();
 const resumeUrl = config.resumeUrl;
 
 // Fetch primary skills for the Hero Halo
-let heroTech = [];
+let heroTech: { name: string; icon: string; color: string; x: number; y: number; delay: string }[] = [];
 const TECH_MAP: Record<string, { icon: string; color: string }> = {
   'ReactTS': { icon: 'react', color: '61DAFB' },
+  'React': { icon: 'react', color: '61DAFB' },
   'NextJS': { icon: 'nextdotjs', color: 'FFFFFF' },
   'Astro': { icon: 'astro', color: 'FF5D01' },
+  'Svelte': { icon: 'svelte', color: 'FF3E00' },
+  'Sveltekit': { icon: 'svelte', color: 'FF3E00' },
   'TypeScript': { icon: 'typescript', color: '3178C6' },
   'JavaScript': { icon: 'javascript', color: 'F7DF1E' },
   'VueJS': { icon: 'vuedotjs', color: '4FC08D' },
   'Python': { icon: 'python', color: '3776AB' },
-  'Java': { icon: 'java', color: 'ED8B00' },
   'Supabase': { icon: 'supabase', color: '3ECF8E' },
   'PostgreSQL': { icon: 'postgresql', color: '4169E1' },
+  'Postgresql': { icon: 'postgresql', color: '4169E1' },
+  'Docker': { icon: 'docker', color: '2496ED' },
   'MySQL': { icon: 'mysql', color: '4479A1' },
   'Cloudflare': { icon: 'cloudflare', color: 'F38020' },
   'Nginx': { icon: 'nginx', color: '009639' },
@@ -29,157 +33,127 @@ const TECH_MAP: Record<string, { icon: string; color: string }> = {
 // Preset randomized coordinates to avoid ASCII art collision
 const POSITIONS = [
   { x: -280, y: -160 }, { x: 120, y: -220 }, { x: -160, y: -240 },
-  { x: 350, y: -100 }, { x: 260, y: 160 }, { x: -320, y: 40 },
-  { x: -120, y: 260 }, { x: 380, y: 100 }, { x: -300, y: -80 },
+  { x: 310, y: -100 }, { x: 260, y: 160 }, { x: -320, y: 40 },
+  { x: -120, y: 260 }, { x: 310, y: 100 }, { x: -300, y: -80 },
   { x: 180, y: 240 }, { x: 300, y: -200 }, { x: -220, y: 160 }
 ];
 
 try {
   if (import.meta.env.PUBLIC_FIREBASE_API_KEY) {
     const q = query(
-      collection(db, 'skills'), 
+      collection(db, 'skills'),
       orderBy('order', 'asc')
     );
     const snapshot = await getDocs(q);
-    
+
     // Filter for primary skills in memory to avoid needing a composite index
     const primarySkills = snapshot.docs
       .map(doc => doc.data())
-      .filter(s => s.level === 'primary')
+      .filter(s => s.level === 'primary' && TECH_MAP[s.name])
       .slice(0, POSITIONS.length);
 
-    heroTech = primarySkills.map((data, index) => {
-      const mapping = TECH_MAP[data.name] || { icon: 'code', color: 'FFFFFF' };
-      return {
-        name: data.name,
-        ...mapping,
-        ...POSITIONS[index],
-        delay: `${(index * 0.1).toFixed(1)}s`
-      };
-    });
+    heroTech = primarySkills.map((data, index) => ({
+      name: data.name,
+      ...TECH_MAP[data.name],
+      ...POSITIONS[index],
+      delay: `${(index * 0.1).toFixed(1)}s`
+    }));
   }
 } catch (error) {
   console.error("Hero tech fetch failed:", error);
 }
 ---
 
-<section id="hero" class="min-h-screen flex flex-col justify-center border-b border-system-border bg-obsidian pt-16">
-  <div class="p-5 md:p-8 py-12 md:py-16 flex-grow flex flex-col justify-center items-center">
-    <div class="max-w-6xl w-full flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
-      
-      <!-- Left Column: System Info (fastfetch style) -->
-      <div class="w-full lg:w-1/2 space-y-6 animate-on-scroll">
-        <!-- Command Prompt -->
-        <div class="flex items-center gap-2 text-binary-green text-xs sm:text-sm">
-          <span class="font-bold">❯</span>
-          <span class="text-text-muted">cat ~/bio/intro.md</span>
-        </div>
+<section id="hero" class="min-h-svh flex flex-col justify-center border-b border-system-border bg-obsidian pt-16">
+  <div class="px-5 md:px-8 py-12 md:py-16 flex-grow flex flex-col justify-center items-center">
+    <div class="max-w-6xl w-full flex flex-col xl:flex-row items-start gap-12 xl:gap-16">
 
-        <!-- Mobile Name (visible only on mobile) -->
-        <h1 class="lg:hidden text-text-primary text-4xl sm:text-5xl font-bold uppercase tracking-tighter leading-none">
+      <div class="w-full xl:w-1/2 space-y-6 animate-on-scroll">
+        <p class="flex items-center gap-2 text-sm">
+          <span class="font-bold text-binary-green" aria-hidden="true">❯</span>
+          <span class="text-text-muted">cat ~/bio/intro.md</span>
+        </p>
+
+        <h1 class="xl:sr-only text-text-primary text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-none [overflow-wrap:break-word] min-w-0">
           Christian John Legaspi
         </h1>
 
-        <!-- System Metadata -->
-        <div class="space-y-2 font-mono text-sm sm:text-base">
-          <div class="flex border-b border-system-border pb-2 mb-4 w-32 opacity-50"></div>
-          
-          <div class="flex gap-4">
-            <span class="text-binary-green font-bold min-w-[80px]">USER:</span>
-            <span class="text-text-primary">CJ || Hyuse</span>
+        <dl class="space-y-3 text-sm sm:text-base border-t border-system-border pt-6 max-w-xl">
+          <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3">
+            <dt class="text-binary-green font-bold">USER:</dt>
+            <dd class="text-text-primary">CJ || Hyuse</dd>
           </div>
-          <div class="flex gap-4">
-            <span class="text-binary-green font-bold min-w-[80px]">ROLE:</span>
-            <span class="text-text-muted">Full Stack Developer</span>
+          <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3">
+            <dt class="text-binary-green font-bold">ROLE:</dt>
+            <dd class="text-text-muted">Full Stack Developer</dd>
           </div>
-          <div class="flex gap-4">
-            <span class="text-binary-green font-bold min-w-[80px]">EDU:</span>
-            <span class="text-caution-yellow">CS Student</span>
+          <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3">
+            <dt class="text-binary-green font-bold">STACK:</dt>
+            <dd class="text-text-primary">SvelteKit, Astro, TypeScript, PostgreSQL, Docker</dd>
           </div>
-          <div class="flex gap-4 pt-2">
-            <span class="text-binary-green font-bold min-w-[80px]">BIO:</span>
-            <p class="text-text-dim max-w-md leading-relaxed">
-              Building high-density digital systems with precision and craft.
-            </p>
+          <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3">
+            <dt class="text-binary-green font-bold">SHIPS:</dt>
+            <dd class="text-text-muted leading-relaxed">Production systems: multi-tenant HR and payroll, and a live ISP platform with online payments.</dd>
           </div>
-        </div>
+          <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3">
+            <dt class="text-binary-green font-bold">EDU:</dt>
+            <dd class="text-caution-yellow">CS Student</dd>
+          </div>
+        </dl>
 
-        <!-- Actions -->
-        <div class="flex flex-wrap gap-4 pt-4">
-          <a href="#projects" class="group px-6 py-3 bg-binary-green text-obsidian text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all flex items-center gap-2">
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#projects" class="inline-flex items-center justify-center min-h-12 px-6 bg-binary-green text-obsidian text-sm font-bold hover:brightness-110 transition-[filter]">
             ./view_projects.sh
           </a>
-          
-          <div class="relative group">
-            <a href={resumeUrl} target="_blank" class="px-6 py-3 border border-system-border text-text-dim text-xs font-bold uppercase tracking-widest hover:border-binary-green hover:text-binary-green transition-all flex items-center gap-2">
-              <span>📄</span> Get Resume
-            </a>
-            
-            <!-- Floating Preview Card -->
-            <div class="absolute bottom-full left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-64 md:w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 group-hover:delay-0 delay-150 z-50 pointer-events-none group-hover:pointer-events-auto">
-              <!-- Invisible Bridge to allow mouse movement to tooltip -->
-              <div class="absolute top-full h-8 w-full"></div>
 
-              <div class="border border-system-border bg-neutral-surface p-2 shadow-2xl space-y-2 font-mono mb-6">
-                <div class="p-2 border-b border-system-border bg-neutral-layer flex justify-between items-center">
-                  <div class="flex gap-1">
-                    <div class="w-1.5 h-1.5 rounded-full bg-system-border"></div>
-                    <div class="w-1.5 h-1.5 rounded-full bg-system-border"></div>
-                  </div>
-                  <span class="text-text-dim font-mono text-[9px]">previewing: {resumeUrl.split('/').pop()}</span>
-                </div>
-                <div class="bg-neutral-layer border border-system-border aspect-[3/4] relative overflow-hidden">
-                  <iframe src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} class="w-full h-full border-none bg-neutral-100" title="Resume preview"></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
+          <a href={resumeUrl} target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-6 border border-system-border text-text-muted text-sm font-bold hover:border-binary-green hover:text-binary-green transition-colors">
+            open resume.pdf
+          </a>
         </div>
       </div>
 
-      <!-- Right Column: ASCII Logo + Floating Tech -->
-      <div class="w-full lg:w-1/2 flex justify-center lg:justify-end animate-on-scroll relative group" aria-label="Christian John Legaspi">
-        <!-- Desktop ASCII Art (hidden on mobile) -->
-        <div class="hidden lg:block relative">
-          <!-- Floating Tech Halo -->
+      <div class="hidden xl:flex w-1/2 justify-end animate-on-scroll relative group" aria-hidden="true">
+        <div class="relative">
           <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-10">
             {
               heroTech.map((tech) => (
-                <div 
+                <div
                   class="absolute animate-tech-hover"
                   style={`--tx: ${tech.x}px; --ty: ${tech.y}px; animation-delay: ${tech.delay};`}
                 >
-                  <img 
-                    src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} 
-                    class="w-8 h-8 opacity-40 group-hover:opacity-100 transition-opacity duration-500" 
-                    alt={tech.name} 
+                  <img
+                    src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`}
+                    class="w-8 h-8 opacity-40 group-hover:opacity-100 transition-opacity duration-500"
+                    alt=""
+                    width="32"
+                    height="32"
                   />
                 </div>
               ))
             }
           </div>
 
-          <pre class="text-binary-green font-mono text-[0.8rem] xl:text-[0.9rem] leading-none select-none text-right z-0 relative">
+          <pre class="text-binary-green font-mono text-[0.9rem] leading-none select-none text-right z-0 relative">
  ██████╗██╗  ██╗██████╗ ██╗███████╗████████╗██╗ █████╗ ███╗   ██╗
 ██╔════╝██║  ██║██╔══██╗██║██╔════╝╚══██╔══╝██║██╔══██╗████╗  ██║
 ██║     ███████║██████╔╝██║███████╗   ██║   ██║███████║██╔██╗ ██║
 ██║     ██╔══██║██╔══██╗██║╚════██║   ██║   ██║██╔══██║██║╚██╗██║
 ╚██████╗██║  ██║██║  ██║██║███████║   ██║   ██║██║  ██║██║ ╚████║
  ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝   ╚═╝   ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝
-                                                                 
-     ██╗ ██████╗ ██╗  ██╗███╗   ██╗                              
-     ██║██╔═══██╗██║  ██║████╗  ██║                              
-     ██║██║   ██║███████║██╔██╗ ██║                              
-██   ██║██║   ██║██╔══██║██║╚██╗██║                              
-╚█████╔╝╚██████╔╝██║  ██║██║ ╚████║                              
- ╚════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝                              
-                                                                 
-██╗     ███████╗ ██████╗  █████╗ ███████╗██████╗ ██╗             
-██║     ██╔════╝██╔════╝ ██╔══██╗██╔════╝██╔══██╗██║             
-██║     █████╗  ██║  ███╗███████║███████╗██████╔╝██║             
-██║     ██╔══╝  ██║   ██║██╔══██║╚════██║██╔═══╝ ██║             
-███████╗███████╗╚██████╔╝██║  ██║███████║██║     ██║             
-╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝             
+
+     ██╗ ██████╗ ██╗  ██╗███╗   ██╗
+     ██║██╔═══██╗██║  ██║████╗  ██║
+     ██║██║   ██║███████║██╔██╗ ██║
+██   ██║██║   ██║██╔══██║██║╚██╗██║
+╚█████╔╝╚██████╔╝██║  ██║██║ ╚████║
+ ╚════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
+
+██╗     ███████╗ ██████╗  █████╗ ███████╗██████╗ ██╗
+██║     ██╔════╝██╔════╝ ██╔══██╗██╔════╝██╔══██╗██║
+██║     █████╗  ██║  ███╗███████║███████╗██████╔╝██║
+██║     ██╔══╝  ██║   ██║██╔══██║╚════██║██╔═══╝ ██║
+███████╗███████╗╚██████╔╝██║  ██║███████║██║     ██║
+╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝
           </pre>
         </div>
       </div>

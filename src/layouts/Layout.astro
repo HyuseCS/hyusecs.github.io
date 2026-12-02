@@ -10,22 +10,25 @@ interface Props {
 
 const { 
 	title = "CJ | Full Stack Developer",
-	description = "Christian John Legaspi — Full Stack Developer & Computer Science student at USTP. Building robust web applications with React, Next.js, Supabase, and more."
+	description = "Christian John Legaspi, full stack developer. Ships production systems with SvelteKit, Astro, TypeScript, PostgreSQL and Docker: multi-tenant HR and payroll, and a live ISP platform with online payments."
 } = Astro.props;
 
 const isAdmin = Astro.url.pathname.startsWith('/admin');
-const siteUrl = "https://hyusecs.github.io";
+const siteUrl = "https://hyusecs.github.io/";
+const ogImage = `${siteUrl}og-image.png`;
 ---
 
 <!doctype html>
-<html lang="en" class={`scroll-smooth ${isAdmin ? 'no-snap' : ''}`}>
+<html lang="en" class={`scroll-smooth overflow-x-clip ${isAdmin ? 'no-snap' : ''}`}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script is:inline>document.documentElement.classList.add('js');</script>
+
 		<!-- Favicons -->
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		
 		<!-- SEO Meta -->
 		<title>{title}</title>
@@ -41,20 +44,26 @@ const siteUrl = "https://hyusecs.github.io";
 		<meta property="og:url" content={siteUrl} />
 		<meta property="og:site_name" content="CJ Portfolio" />
 		<meta property="og:locale" content="en_US" />
-		
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Christian John Legaspi, full stack developer: SvelteKit, Astro, TypeScript, PostgreSQL, Docker" />
+
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 		
 		<!-- Font: JetBrains Mono with font-display swap for performance -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
 	</head>
-	<body class="bg-obsidian text-text-muted flex flex-col min-h-screen font-['JetBrains_Mono',monospace] overflow-x-hidden">
+	<body class="bg-obsidian text-text-muted flex flex-col min-h-screen font-mono overflow-x-clip">
+		<a href="#main-layout-container" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[110] focus:px-4 focus:py-3 focus:bg-binary-green focus:text-obsidian focus:font-bold">Skip to content</a>
 		<Navbar />
-		<main id="main-layout-container" class="w-full flex-grow flex flex-col focus:outline-none pb-[30px] sm:pb-8" tabindex="0">
+		<main id="main-layout-container" class="w-full flex-grow flex flex-col focus:outline-none pb-8" tabindex="-1">
 			<slot />
 		</main>
 		<Footer />
@@ -62,7 +71,7 @@ const siteUrl = "https://hyusecs.github.io";
 		<!-- Back to Top Button -->
 		<button
 			id="back-to-top"
-			class="fixed bottom-12 right-4 sm:right-6 z-[90] hidden items-center gap-1.5 px-3 py-2 bg-layer-2 border border-system-border text-text-dim hover:text-binary-green hover:border-binary-green transition-colors font-mono text-xs cursor-pointer back-to-top"
+			class="fixed bottom-12 right-4 sm:right-6 z-[90] hidden items-center gap-1.5 min-h-11 px-4 bg-layer-2 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green transition-colors text-sm cursor-pointer back-to-top"
 			aria-label="Back to top"
 		>
 			<span aria-hidden="true" class="text-binary-green font-bold">❯</span> cd ~
@@ -92,21 +101,15 @@ const siteUrl = "https://hyusecs.github.io";
 
 				// 2. Active nav link highlighting
 				const sections = document.querySelectorAll('section[id]');
-				const navLinks = document.querySelectorAll('nav a[href^="#"]');
+				const navLinks = document.querySelectorAll('nav a[href^="#"], #mobile-drawer a[href^="#"]');
 
 				const navObserver = new IntersectionObserver((entries) => {
 					entries.forEach(entry => {
 						if (entry.isIntersecting) {
 							const id = entry.target.getAttribute('id');
 							navLinks.forEach(link => {
-								const href = link.getAttribute('href');
-								if (href === `#${id}`) {
-									link.classList.add('text-binary-green');
-									link.classList.remove('text-text-dim');
-								} else {
-									link.classList.remove('text-binary-green');
-									link.classList.add('text-text-dim');
-								}
+								if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+								else link.removeAttribute('aria-current');
 							});
 						}
 					});

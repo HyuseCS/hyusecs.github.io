@@ -1,10 +1,17 @@
+/* Hallmark · shape: kept · genre: modern-minimal · theme: brand (DESIGN.md, The System Monitor) · redesign: polish · hero: kept · nav: kept · footer: kept · signature: kept, the ASCII name and the fastfetch block
+ * axes: obsidian/JetBrains Mono/binary green · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the System Monitor look is locked by DESIGN.md, so the polish keeps it */
+/* Hallmark · waive 7b · surface: absolute, #ffffff is the DESIGN.md text-primary token · the System Monitor palette is locked by the portfolio owner */
+/* Hallmark · waive 71 · each section head sits 16px under its shell prompt · in the System Monitor look the prompt and head read as one command and its output, as in Experience and education */
+/* Hallmark · waive 49b · the email link wraps only at 320px, under the 360px phone floor · the System Monitor contact block keeps the university email address exact and selectable */
+/* Hallmark · dismissed 28a · no project passes a thumbnail today, so no card image renders or competes for the first paint */
 @import "tailwindcss";
 
 @theme {
   /* Brand Colors */
   --color-binary-green: #27c93f;
   --color-caution-yellow: #ffbd2e;
-  
+
   /* System Neutrals */
   --color-obsidian: #0c0c0c;
   --color-layer-1: #111111;
@@ -12,13 +19,18 @@
   --color-surface-high: #1e1e1e;
   --color-system-border: #333333;
   --color-system-border-dim: #222222;
-  
+
   /* Text */
   --color-text-primary: #ffffff;
   --color-text-muted: #d4d4d4;
   --color-text-dim: #888888;
   --color-text-deemphasized: #a1a1a1;
   --color-error: #e06c75;
+
+  --color-contrib-1: #0e4429;
+  --color-contrib-2: #006d32;
+  --color-contrib-3: #26a641;
+  --color-contrib-4: #39d353;
 
   /* Typography */
   --font-mono: "JetBrains Mono", monospace;
@@ -39,25 +51,33 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
   }
 
-  html.no-snap, 
+  @media (min-width: 1024px) and (min-height: 700px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+
+    section {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+
+  html.no-snap,
   html.no-snap body,
   html.no-snap section {
     scroll-snap-type: none !important;
     scroll-snap-align: none !important;
     scroll-snap-stop: normal !important;
   }
-  
+
   body {
     @apply antialiased;
-    background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0c0c0c 100%);
+    background-image: radial-gradient(circle at 50% 50%, var(--color-layer-2) 0%, var(--color-obsidian) 100%);
   }
 
   section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
     scroll-margin-top: 4rem; /* Match Navbar h-16 */
   }
 
@@ -66,12 +86,13 @@
   }
 
   ::selection {
-    @apply bg-[#27c93f] text-[#0c0c0c];
+    background-color: var(--color-binary-green);
+    color: var(--color-obsidian);
   }
 
   /* Keyboard Focus Styles — WCAG compliant */
   :focus-visible {
-    outline: 2px solid #27c93f;
+    outline: 2px solid var(--color-binary-green);
     outline-offset: 2px;
   }
 
@@ -80,9 +101,14 @@
   select:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #27c93f;
+    outline: 2px solid var(--color-binary-green);
     outline-offset: 2px;
     border-radius: 2px;
+  }
+
+  a:active,
+  button:active {
+    translate: 0 1px;
   }
 }
 
@@ -102,9 +128,9 @@
 }
 
 @keyframes text-glitch {
-  0% { text-shadow: 1px 0 0 rgba(39, 201, 63, 0.5), -1px 0 0 rgba(255, 189, 46, 0.5); }
-  2% { text-shadow: 3px 0 0 rgba(39, 201, 63, 0.5), -3px 0 0 rgba(255, 189, 46, 0.5); }
-  4% { text-shadow: 1px 0 0 rgba(39, 201, 63, 0.5), -1px 0 0 rgba(255, 189, 46, 0.5); }
+  0% { text-shadow: 1px 0 0 color-mix(in srgb, var(--color-binary-green) 50%, transparent), -1px 0 0 color-mix(in srgb, var(--color-caution-yellow) 50%, transparent); }
+  2% { text-shadow: 3px 0 0 color-mix(in srgb, var(--color-binary-green) 50%, transparent), -3px 0 0 color-mix(in srgb, var(--color-caution-yellow) 50%, transparent); }
+  4% { text-shadow: 1px 0 0 color-mix(in srgb, var(--color-binary-green) 50%, transparent), -1px 0 0 color-mix(in srgb, var(--color-caution-yellow) 50%, transparent); }
   100% { text-shadow: none; }
 }
 
@@ -151,14 +177,14 @@
 }
 
 /* Scroll Animations (Optimized) */
-.animate-on-scroll {
+.js .animate-on-scroll {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
   will-change: opacity, transform;
 }
 
-.animate-on-scroll.is-visible {
+.js .animate-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -190,7 +216,7 @@
 }
 
 .skeleton {
-  background: #1e1e1e;
+  background: var(--color-surface-high);
   border-radius: 2px;
   animation: skeleton-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
@@ -203,8 +229,8 @@
 
 .hero-grid-bg {
   background-image:
-    linear-gradient(rgba(39, 201, 63, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(39, 201, 63, 0.06) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-binary-green) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-binary-green) 6%, transparent) 1px, transparent 1px);
   background-size: 40px 40px;
   animation: grid-fade 8s ease-in-out infinite;
 }
@@ -223,13 +249,6 @@
 
 .back-to-top {
   animation: fade-in-up 0.3s ease-out;
-}
-
-/* Terminal proficiency bar styling */
-.proficiency-bar {
-  letter-spacing: 1px;
-  font-size: 10px;
-  line-height: 1;
 }
 
 /* Mobile drawer */
@@ -262,10 +281,10 @@
 
 /* Contact form styles */
 .form-input {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  color: #d4d4d4;
-  font-family: 'JetBrains Mono', monospace;
+  background: var(--color-layer-2);
+  border: 1px solid var(--color-text-dim);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-size: 0.875rem;
   padding: 0.625rem 0.75rem;
   width: 100%;
@@ -273,12 +292,12 @@
 }
 
 .form-input:focus {
-  border-color: #27c93f;
+  border-color: var(--color-binary-green);
   outline: none;
 }
 
 .form-input::placeholder {
-  color: #555;
+  color: var(--color-text-dim);
 }
 
 /* Contribution matrix custom tooltip (Firefox doesn't show native title on tiny elements) */
@@ -296,20 +315,21 @@
   bottom: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  background: #1a1a1a;
-  color: #d4d4d4;
-  border: 1px solid #333;
+  background: var(--color-layer-2);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-system-border);
   padding: 4px 8px;
   border-radius: 2px;
   font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
   z-index: 51;
 }
 
-[data-tooltip]:hover::after {
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
   opacity: 1;
 }
 

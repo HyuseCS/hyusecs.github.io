@@ -73,7 +73,7 @@
   const projectForm = document.getElementById('project-form') as HTMLFormElement;
   const cardTemplate = document.getElementById('project-card-template') as HTMLTemplateElement;
 
-  let currentProjects = [];
+  let currentProjects: any[] = [];
 
   async function fetchProjects() {
     if (loadingEl) loadingEl.classList.remove('hidden');
@@ -112,7 +112,7 @@
     }
   }
 
-  function openModal(project = null) {
+  function openModal(project: any = null) {
     const titleEl = document.getElementById('modal-title');
     const idInput = document.getElementById('project-id') as HTMLInputElement;
     if (project) {
@@ -134,7 +134,7 @@
     modal?.classList.remove('hidden');
   }
 
-  async function deleteProject(id) {
+  async function deleteProject(id: string) {
     if (confirm('PURGE_RECORD?')) {
       await deleteDoc(doc(db, 'projects', id));
       fetchProjects();

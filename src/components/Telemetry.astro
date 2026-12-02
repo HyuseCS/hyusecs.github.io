@@ -4,16 +4,18 @@ import { getSystemConfig } from '../lib/firebase/config';
 const config = await getSystemConfig();
 const { statusMessage, statusState, statusColor } = config;
 
-let fallbackMatrixData = null;
+type Day = { date: string; count: number; intensity: string; color?: string };
+type Year = { year: string; total: number };
+let fallbackMatrixData: { years: Year[]; contributions: Day[]; source: string } | null = null;
 try {
   // Primary: GitHub GraphQL API for accurate per-day contribution counts
   const token = import.meta.env.GH_TOKEN;
   if (token) {
     const currentYear = new Date().getFullYear();
-    const years = [];
-    const allContributions = [];
+    const years: Year[] = [];
+    const allContributions: Day[] = [];
 
-    const colorToIntensity = {
+    const colorToIntensity: Record<string, string> = {
       '#ebedf0': '0',
       '#9be9a8': '1',
       '#40c463': '2',
@@ -60,8 +62,8 @@ try {
           if (calendar.totalContributions > 0 || year === currentYear) {
             years.push({ year: String(year), total: calendar.totalContributions });
           }
-          calendar.weeks.forEach(week => {
-            week.contributionDays.forEach(day => {
+          calendar.weeks.forEach((week: { contributionDays: { contributionCount: number; date: string; color: string }[] }) => {
+            week.contributionDays.forEach((day) => {
               allContributions.push({
                 date: day.date,
                 count: day.contributionCount,
@@ -83,9 +85,9 @@ try {
   if (!fallbackMatrixData) {
     try {
       const currentYear = new Date().getFullYear();
-      const years = [];
-      const allContributions = [];
-      
+      const years: Year[] = [];
+      const allContributions: Day[] = [];
+
       for (let year = currentYear; year >= currentYear - 2; year--) {
         const url = `https://github.com/users/hyuseCS/contributions?from=${year}-01-01&to=${year}-12-31`;
         const res = await fetch(url);
@@ -123,8 +125,7 @@ try {
   if (!fallbackMatrixData) {
     const staticRes = await fetch('https://github-contributions.vercel.app/api/v1/hyuseCS');
     if (staticRes.ok) {
-      fallbackMatrixData = await staticRes.json();
-      fallbackMatrixData.source = 'fallback-api';
+      fallbackMatrixData = { ...(await staticRes.json()), source: 'fallback-api' };
     }
   }
 } catch (e) {
@@ -132,15 +133,16 @@ try {
 }
 ---
 
-<section id="activity" class="min-h-[calc(100vh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
-  <div class="p-5 md:p-8 pt-4 md:pt-8 pb-32 md:pb-40 flex-grow flex flex-col justify-center items-center">
+<section id="activity" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
+  <div class="px-5 md:px-8 py-16 md:py-24 flex-grow flex flex-col justify-center items-center">
     <div class="max-w-6xl w-full">
-      <div class="flex gap-2 text-binary-green mb-6 md:mb-8 text-sm sm:text-base animate-on-scroll">
-        <span class="font-bold" aria-hidden="true">❯</span>
-        <span class="text-text-muted break-all">top -u HyuseCS -d 1</span>
+      <div class="mb-10 md:mb-12 space-y-4 animate-on-scroll">
+        <p class="flex gap-2 text-sm sm:text-base">
+          <span class="font-bold text-binary-green" aria-hidden="true">❯</span>
+          <span class="text-text-muted break-all">top -u HyuseCS -d 1</span>
+        </p>
+        <h2 class="text-text-primary text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tighter leading-none">GitHub activity</h2>
       </div>
-      
-      <h2 class="sr-only">GitHub Activity & Telemetry</h2>
       
       <div class="flex flex-col gap-8 w-full animate-on-scroll stagger-1">
         
@@ -149,8 +151,8 @@ try {
           
           <!-- Event Log -->
           <div class="w-full lg:w-2/3 flex flex-col">
-            <h3 class="text-text-dim text-xs font-bold uppercase tracking-widest mb-4">// Live Push Events</h3>
-            <div id="github-activity" class="flex flex-col gap-3 font-mono text-xs sm:text-sm text-text-dim max-h-[160px] overflow-y-auto no-scrollbar" role="log" aria-label="Recent GitHub push events">
+            <h3 class="text-text-dim text-sm font-bold mb-4">// live push events</h3>
+            <div id="github-activity" class="flex flex-col gap-3 text-xs sm:text-sm text-text-dim" role="log" aria-label="Recent GitHub push events">
               <!-- Skeleton Loaders -->
               <div class="border border-system-border bg-layer-2 p-4 rounded-sm">
                 <div class="flex justify-between items-center mb-2">
@@ -171,14 +173,14 @@ try {
 
           <!-- System Daemon & Status -->
           <div class="w-full lg:w-1/3 flex flex-col">
-            <h3 class="text-text-dim text-xs font-bold uppercase tracking-widest mb-4">// System Daemon</h3>
+            <h3 class="text-text-dim text-sm font-bold mb-4">// system daemon</h3>
             <div class="border border-system-border bg-layer-2 p-6 flex flex-col justify-center h-full hover:border-binary-green transition-colors relative overflow-hidden group rounded-sm min-h-[160px] flex-grow">
               <div class="absolute -right-6 -top-6 text-layer-1 group-hover:text-system-border-dim transition-colors duration-500 scale-150 pointer-events-none" aria-hidden="true">
                 <svg width="120" height="120" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               </div>
               <div class="relative z-10 w-full">
-                <p class="text-text-deemphasized font-mono text-[10px] uppercase tracking-widest mb-1">Local Time (PHT)</p>
-                <div id="local-time" class="text-3xl sm:text-4xl font-bold text-white mb-6 font-mono tracking-tighter" aria-live="polite">
+                <p class="text-text-deemphasized text-xs uppercase mb-1">Local Time (PHT)</p>
+                <div id="local-time" class="text-3xl sm:text-4xl font-bold text-white mb-6 font-mono tracking-tighter">
                   --:--:--
                 </div>
                 
@@ -194,9 +196,9 @@ try {
                         statusColor === 'red' ? 'bg-error' : 'bg-binary-green'
                       }`}></span>
                     </span>
-                    <span class="text-text-muted text-xs sm:text-sm font-bold uppercase tracking-wide">Status: {statusState}</span>
+                    <span class="text-text-muted text-sm font-bold uppercase">Status: {statusState}</span>
                   </div>
-                  <span class="text-text-dim text-[10px] sm:text-xs font-mono pl-5">{statusMessage}</span>
+                  <span class="text-text-dim text-xs pl-5">{statusMessage}</span>
                 </div>
               </div>
             </div>
@@ -208,14 +210,14 @@ try {
         <div class="w-full animate-on-scroll stagger-2">
           <!-- Dynamic GitHub Matrix -->
           <div class="w-full border border-system-border bg-layer-1 p-5 sm:p-6 flex flex-col rounded-sm">
-            <div class="flex justify-between items-center w-full mb-4 pb-4 border-b border-system-border">
-              <h3 class="text-text-dim text-xs font-bold uppercase tracking-widest">// Contributions Matrix</h3>
-              <select id="year-filter" class="bg-layer-2 text-text-dim hover:text-binary-green border border-system-border hover:border-binary-green focus:border-binary-green text-xs py-1 px-2 rounded-sm cursor-pointer outline-none transition-colors font-mono" aria-label="Filter contributions by year">
-                <option value="2024">Loading...</option>
+            <div class="flex justify-between items-center gap-3 w-full mb-4 pb-4 border-b border-system-border">
+              <h3 class="text-text-dim text-sm font-bold">// contributions matrix</h3>
+              <select id="year-filter" class="min-h-11 bg-layer-2 text-text-muted hover:text-binary-green border border-text-dim hover:border-binary-green focus:border-binary-green text-sm px-3 rounded-sm cursor-pointer transition-colors" aria-label="Filter contributions by year">
+                <option value="">…</option>
               </select>
             </div>
             
-            <div class="w-full overflow-x-auto no-scrollbar pointer-events-auto flex justify-start pb-2" role="img" aria-label="GitHub contribution matrix">
+            <div id="matrix-scroll" class="w-full overflow-x-auto no-scrollbar pointer-events-auto flex justify-start pb-2" role="img" aria-label="GitHub contribution matrix">
               <div id="matrix-container" class="flex gap-1 min-w-max">
                 <!-- Skeleton matrix -->
                 <div class="flex flex-col gap-1">
@@ -236,17 +238,17 @@ try {
                   <div class="skeleton h-[13px] w-[13px] rounded-sm"></div>
                   <div class="skeleton h-[13px] w-[13px] rounded-sm"></div>
                 </div>
-                <div class="text-text-deemphasized text-xs font-mono flex items-center ml-2">Building matrix data...</div>
+                <div class="text-text-deemphasized text-xs flex items-center ml-2">Building matrix data…</div>
               </div>
             </div>
             <div class="flex justify-end gap-1 mt-4 items-center">
-              <span class="text-[10px] text-text-deemphasized font-mono mr-2">Less</span>
+              <span class="text-xs text-text-deemphasized mr-2">Less</span>
               <div class="w-[10px] h-[10px] border border-system-border bg-layer-2 rounded-sm" title="0 contributions"></div>
-              <div class="w-[10px] h-[10px] border border-system-border bg-[#0e4429] rounded-sm" title="1 contribution"></div>
-              <div class="w-[10px] h-[10px] border border-system-border bg-[#006d32] rounded-sm" title="2 contributions"></div>
-              <div class="w-[10px] h-[10px] border border-system-border bg-[#26a641] rounded-sm" title="3 contributions"></div>
-              <div class="w-[10px] h-[10px] border border-system-border bg-[#39d353] rounded-sm" title="4+ contributions"></div>
-              <span class="text-[10px] text-text-deemphasized font-mono ml-2">More</span>
+              <div class="w-[10px] h-[10px] border border-system-border bg-contrib-1 rounded-sm" title="1 contribution"></div>
+              <div class="w-[10px] h-[10px] border border-system-border bg-contrib-2 rounded-sm" title="2 contributions"></div>
+              <div class="w-[10px] h-[10px] border border-system-border bg-contrib-3 rounded-sm" title="3 contributions"></div>
+              <div class="w-[10px] h-[10px] border border-system-border bg-contrib-4 rounded-sm" title="4+ contributions"></div>
+              <span class="text-xs text-text-deemphasized ml-2">More</span>
             </div>
           </div>
         </div>
@@ -274,32 +276,42 @@ try {
     const eventContainer = document.getElementById('github-activity');
     if(eventContainer) {
       try {
-        const res = await fetch('https://api.github.com/users/hyuseCS/events/public?per_page=15');
+        const res = await fetch('https://api.github.com/users/hyuseCS/events/public?per_page=30');
         if(!res.ok) throw new Error('API Error');
         const events = await res.json();
         
-        const pushes = events.filter(e => e.type === 'PushEvent').slice(0, 8);
+        const byRepo = new Map();
+        events.filter(e => e.type === 'PushEvent').forEach(e => {
+          const repo = String(e.repo?.name || '');
+          const seen = byRepo.get(repo);
+          if (seen) seen.count++;
+          else byRepo.set(repo, { repo, count: 1, latest: e.created_at });
+        });
+        const pushes = [...byRepo.values()].slice(0, 3);
         eventContainer.innerHTML = '';
         
         if(pushes.length === 0){
            eventContainer.innerHTML = '<div class="text-caution-yellow flex flex-col p-4 border border-system-border bg-layer-2 rounded-sm col-span-1 border-dashed">// No recent push events found.</div>';
         } else {
-          pushes.forEach(push => {
-            const repo = push.repo.name;
-            const msg = (push.payload.commits && push.payload.commits.length > 0) 
-                ? push.payload.commits[0].message.split('\\n')[0] 
-                : 'Branch updated';
-            const strTime = new Date(push.created_at).toLocaleDateString(undefined, {month:'short', day:'numeric'});
-            
-            const el = document.createElement('div');
-            el.className = 'border border-system-border bg-layer-2 p-4 flex flex-col justify-center hover:border-binary-green transition-colors rounded-sm';
-            el.innerHTML = `
-              <div class="flex flex-wrap sm:flex-nowrap justify-between items-center w-full gap-2 sm:gap-0">
-                <div class="text-text-muted font-bold truncate pr-3 text-xs sm:text-sm">git push <a href="https://github.com/${repo}" target="_blank" class="text-binary-green hover:underline">${repo.replace('hyuseCS/', '')}</a></div>
-                <div class="text-[10px] text-text-deemphasized shrink-0 whitespace-nowrap">${strTime}</div>
-              </div>
-              <div class="truncate opacity-75 text-xs text-text-dim w-full mt-1">"${msg}"</div>
-            `;
+          const node = (tag, className, text) => {
+            const n = document.createElement(tag);
+            n.className = className;
+            if (text !== undefined) n.textContent = text;
+            return n;
+          };
+          pushes.forEach(({ repo, count, latest }) => {
+            const strTime = new Date(latest).toLocaleDateString(undefined, {month:'short', day:'numeric'});
+
+            const el = node('div', 'border border-system-border bg-layer-2 p-4 flex flex-col justify-center hover:border-binary-green transition-colors rounded-sm');
+            const row = node('div', 'flex flex-wrap sm:flex-nowrap justify-between items-center w-full gap-2 sm:gap-0');
+            const label = node('div', 'text-text-muted font-bold truncate pr-3 text-xs sm:text-sm');
+            const link = node('a', 'inline-flex items-center min-h-11 align-middle text-binary-green hover:underline', repo.split('/').pop());
+            link.setAttribute('href', `https://github.com/${encodeURI(repo)}`);
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener');
+            label.append('git push ', link);
+            row.append(label, node('div', 'text-xs text-text-deemphasized shrink-0 whitespace-nowrap', strTime));
+            el.append(row, node('div', 'truncate text-xs text-text-dim w-full mt-1', `${count} recent push${count === 1 ? '' : 'es'}`));
             eventContainer.appendChild(el);
           });
         }
@@ -323,10 +335,10 @@ try {
       const yearFilter = document.getElementById('year-filter');
       const container = document.getElementById('matrix-container');
       
-      yearFilter.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+      yearFilter.replaceChildren(...years.map(y => new Option(String(y), String(y))));
       
       const renderMatrix = (targetYear) => {
-        let days = matrixData.contributions.filter(c => c.date.startsWith(targetYear));
+        let days = matrixData.contributions.filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c.date) && c.date.startsWith(targetYear));
         if (days.length === 0) {
           container.innerHTML = '<div class="text-caution-yellow text-xs font-mono">// No history logged for this year.</div>';
           return;
@@ -371,9 +383,9 @@ try {
             ${week.map((day, i) => {
                if(!day) return '<div class="w-[13px] h-[13px] bg-transparent rounded-sm pointer-events-none"></div>';
                const bg = day.intensity === "0" ? "var(--color-layer-2)" :
-                          day.intensity === "1" ? "#0e4429" :
-                          day.intensity === "2" ? "#006d32" :
-                          day.intensity === "3" ? "#26a641" : "#39d353";
+                          day.intensity === "1" ? "var(--color-contrib-1)" :
+                          day.intensity === "2" ? "var(--color-contrib-2)" :
+                          day.intensity === "3" ? "var(--color-contrib-3)" : "var(--color-contrib-4)";
                
                // Use day.count if available (it should be for all sources now)
                const count = typeof day.count === 'number' ? day.count : (day.intensity !== '0' ? 1 : 0);
@@ -386,8 +398,8 @@ try {
                const edgeYClass = isTopEdge ? ' edge-top' : (isBottomEdge ? ' edge-bottom' : '');
                
                return `
-                 <div class="matrix-cell${edgeYClass} relative group inline-block focus:outline-none" tabindex="0" data-tooltip="${countTxt} on ${day.date}" aria-label="${countTxt} on ${day.date}">
-                   <div class="w-[13px] h-[13px] rounded-sm border border-white/5 group-hover:border-binary-green transform group-hover:scale-[1.35] transition-all cursor-crosshair" style="background-color: ${bg};"></div>
+                 <div class="matrix-cell${edgeYClass} relative group inline-block" data-tooltip="${countTxt} on ${day.date}" aria-label="${countTxt} on ${day.date}">
+                   <div class="w-[13px] h-[13px] rounded-sm border border-white/5 group-hover:border-binary-green transform group-hover:scale-[1.35] transition-[transform,border-color] cursor-crosshair" style="background-color: ${bg};"></div>
                  </div>
                `;
             }).join('')}
@@ -397,12 +409,12 @@ try {
         
         container.innerHTML = `
           <div class="flex flex-col gap-1 min-w-max px-2">
-            <div class="relative h-4 text-[9px] text-text-deemphasized font-mono ml-7 w-full leading-none">
+            <div class="relative h-4 text-[11px] text-text-deemphasized ml-7 w-full leading-none">
               ${monthLabelsHtml}
             </div>
             
             <div class="flex gap-2">
-              <div class="relative w-6 h-[115px] text-[10px] text-text-deemphasized font-mono text-right pointer-events-none" aria-hidden="true">
+              <div class="relative w-6 h-[115px] text-[11px] text-text-deemphasized text-right pointer-events-none" aria-hidden="true">
                  <span class="absolute right-0" style="top: 17px; line-height: 12px">Mon</span>
                  <span class="absolute right-0" style="top: 51px; line-height: 12px">Wed</span>
                  <span class="absolute right-0" style="top: 85px; line-height: 12px">Fri</span>
@@ -413,8 +425,10 @@ try {
             </div>
           </div>
         `;
+        const scroller = document.getElementById('matrix-scroll');
+        if (scroller) scroller.scrollLeft = scroller.scrollWidth;
       };
-      
+
       renderMatrix(years[0]);
       
       yearFilter.addEventListener('change', (e) => {

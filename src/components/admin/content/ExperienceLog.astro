@@ -31,7 +31,7 @@
       experiences = snap.docs
         .map(doc => ({ id: doc.id, ...doc.data() }))
         .filter((item: any) => item.type === 'experience')
-        .sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+        .sort((a: any, b: any) => (b.startDate || '').localeCompare(a.startDate || ''));
       render();
     } catch (e) {
       console.error(e);

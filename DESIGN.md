@@ -116,7 +116,7 @@ The system uses Tonal Layering rather than drop shadows. Depth is conveyed throu
 - **Internal Padding:** 24px (md/lg scale).
 
 ### Inputs
-- **Style:** Background Layer 2 (#1a1a1a), Border System (#333333).
+- **Style:** Background Layer 2 (#1a1a1a), Border Text Dim (#888888). The field edge needs 3:1 against the surface (WCAG 1.4.11); System Border (#333333) is 1.5:1.
 - **Focus:** Border shifts to Binary Green (#27c93f).
 
 ## 6. Do's and Don'ts
