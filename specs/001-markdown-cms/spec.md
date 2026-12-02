@@ -107,7 +107,7 @@ the answers in `decisions.md`.
 - **FR-005**: The check or the build MUST fail when the site settings file or the skills file is missing, cannot be parsed, or lacks its required keys.
 - **FR-006**: Projects and skills MUST sort by their sort position. Items with no sort position MUST sort last and MUST still show. Ties MUST sort by file name or id. Experience and education MUST sort by start date, newest first, as today.
 - **FR-007**: The built markup and design MUST stay the same as the current site. Only the data source and the approved content change.
-- **FR-008**: The hero icon ring MUST take its icons from the primary skills in the three shown skill groups, in file order.
+- **FR-008**: The hero icon ring MUST take its icons from the primary skills in the three shown skill groups, in the Skills section order: group, then sort position, then id. G3 asked for file order. The content loader does not keep file order, so the built rule uses the sort key (research R5).
 - **FR-009**: Skills MUST hold only the three groups the site shows: Languages, Frameworks, Tools. The 22 old-group skills are dropped.
 - **FR-010**: The `/admin` page, its components, the database client code and the database packages MUST be removed.
 - **FR-011**: The deploy workflow MUST NOT pass database keys and MUST NOT have the admin deploy trigger. It MUST keep the GitHub token, the activity feed and the daily schedule. The telemetry section keeps reading the GitHub token from the build environment, as today.
@@ -138,6 +138,6 @@ the answers in `decisions.md`.
 - The order of projects is Radius, HRIS, Parasat, JRJC, Deezcord, then Jojo Mobile, Border-Tech, Library Management, Happsay (grill answer).
 - The HRIS date is "2026" until the owner changes it (grill answer).
 - The online database project stays as it is. Deleting it is a later decision, after the new site is live (Q4).
-- The constitution names Firebase in principle IV and the stack line. It is amended after this change with `/stratum:st-constitution` (D7).
+- The constitution names Firebase in principle IV and the stack line, and principle V still says to reuse `src/lib/firebase/`. It is amended after this change with `/stratum:st-constitution` (D7).
 - Untracking `graphify-out/` and the optional design round are out of scope (Q2, Q3).
 - Changes reach `main` by pull request. A push to `main` deploys (D8).

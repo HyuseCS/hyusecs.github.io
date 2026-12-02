@@ -47,7 +47,7 @@ Move all site content from Firestore to Astro content collections in `src/conten
 | III. Accessibility | Pass. No interactive element changes. |
 | IV. Secrets and Firebase | Pass. After the change no Firebase config ships. The admin page and every write path are removed, so the rule "admin pages need Firebase Auth" has nothing to apply to. `.env` is not touched. |
 | V. Simplicity | Pass. Two new small modules (`src/lib/order.ts`, the loader in `src/content.config.ts`). Packages are removed, none added. `src/lib/firebase/` is deleted instead of reused, because FR-010 removes the database client. |
-| Technology Stack | Follow-up. The stack line names "Firebase 12" and principle IV is about Firebase. Both are out of date after this change. Amend with `/stratum:st-constitution` after merge (spec Assumptions). This plan does not edit the constitution. |
+| Technology Stack | Follow-up. The stack line names "Firebase 12", principle IV is about Firebase, and principle V still says to reuse `src/lib/firebase/`. All three are out of date after this change. Amend with `/stratum:st-constitution` after merge (spec Assumptions). This plan does not edit the constitution. |
 | Workflow | Pass. Feature branch, PR to `main`, commit per verified unit, no push without the user. |
 
 No violation needs a Complexity Tracking entry.
@@ -114,10 +114,10 @@ README.md                     # "Edit content" section
 
 ## Approach by story
 
-- US1 (P1): content files hold the export as it is (data-model "after User Story 1"). Schemas start with `z.object` and plain `file()`. Components switch to `getCollection` / `getEntry`, with no defaults and no try/catch, so missing data fails the build instead of showing fallback text. Hero takes primary skills in file order (FR-008).
+- US1 (P1): content files hold the export as it is (data-model "after User Story 1"). Schemas start with `z.object` and plain `file()`. Components switch to `getCollection` / `getEntry`, with no defaults and no try/catch, so missing data fails the build instead of showing fallback text. Hero takes primary skills in the Skills section order (FR-008, research R5).
 - US2 (P1): the negative test comes first and fails against the lenient US1 config. Then `z.object` becomes `z.strictObject` and `file()` becomes `requiredFile()`. This split keeps FR-004 and FR-005 test-first. README gets "Edit content".
-- US3 (P2): delete admin, Firebase lib, packages and workflow lines. Remove the `isAdmin` leftovers (R11).
-- US4 (P3): change the expected values in the output test first (red), then edit content files and rename the `TECH_MAP` key `Sveltekit` to `SvelteKit`, so the map matches the new skill name.
+- US3 (P2): delete admin, Firebase lib, packages and workflow lines. Remove the `isAdmin` leftovers (R11), and the unused `isBuild` and `isGitHubActions` lines in `astro.config.mjs` (research R12).
+- US4 (P3): change the expected values in the output test first (red), then edit content files and rename the `TECH_MAP` key `Sveltekit` to `SvelteKit` and delete the `Postgresql` key, so the map matches the new skill names.
 
 ## Rollback
 
@@ -129,6 +129,12 @@ README.md                     # "Edit content" section
 
 None.
 
+## Drift at Close (2026-12-03)
+
+- Hero order: built as group, then sort position, not file order (FR-008, research R5). Owner approval is open.
+- `astro.config.mjs`: `isBuild` and `isGitHubActions` removed (research R12).
+- `src/components/Hero.astro` `TECH_MAP`: the `Postgresql` key removed (plan US4, T029).
+
 ## Validate
 
 Date: 2026-12-03. Verdict: BLOCKED
@@ -139,6 +145,8 @@ Date: 2026-12-03. Verdict: BLOCKED
 | 2. Test coverage per requirement | FAIL | F1, F5, F6, F7 |
 | 3. Breaking changes | CONCERN | F4 |
 | 4. Security and privacy | CONCERN | F2, F3 |
+
+Note: findings F1 to F7 were addressed in commit d9e2a1a.
 
 F1. tasks.md:12, tasks.md:28 (T001), tasks.md:51 (T004), research.md:49 (R6). The "no `.env`" builds are not keyless. Bun loads the repo `.env` into `process.env` when it starts in the repo root, also with `NODE_ENV=test`. `Bun.spawn` passes that env to the child. Proof, with `bun -e` from the repo root (T001's own check command): a spawned child sees all 7 names `PUBLIC_FIREBASE_*` and `GH_TOKEN`. `bun test` itself was not run. Vite copies every `PUBLIC_*` key from `process.env` into `import.meta.env` (`node_modules/vite/dist/node/chunks/config.js:9417`), and `deploy.yml` gives the keys to the build only as process env, so a process-env key counts. Result: SC-002 and the "no database keys" part of US3 scenario 3 have no test that can fail. The T004 red run calls Firestore with the owner's keys, and every test build calls GitHub with the owner's `GH_TOKEN`. -> st-plan: in T001, `astro()` passes an explicit `env`: `process.env` without `PUBLIC_FIREBASE_*` and `GH_TOKEN`. Add a negative control: the T001 check asserts the child env has none of these names, and T004's red run expects `auth/invalid-api-key` in `out`.
 

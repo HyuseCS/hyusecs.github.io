@@ -120,7 +120,7 @@ Projects, `order` 1 to 9 (G1): `radius` 1, `hris` 2 (new file), `parasat` 3, `jr
 
 - `hris.md`: title, body and tags from `content-updates.md` §1. `date: "2026"` (G4). No `repoUrl`, no `liveUrl`.
 - `parasat.md`: title and body from §2. `liveUrl: https://parasat.tv`. No `repoUrl` (G2). `date: August 2026 - Present`. `tags: [Astro, TailwindCSS, NestJS, PostgreSQL, Docker]` (plan D3).
-- `jrjc.md`: title, body and tags from §3. `repoUrl: https://github.com/seodowa/JRJC`. `liveUrl: https://jrjc.vercel.app` (plan D3, no trailing slash). Date `Sep 2025`.
+- `jrjc.md`: title, body and tags from §3. `repoUrl: https://github.com/seodowa/JRJC`. `liveUrl: https://jrjc.vercel.app` (content-updates.md §3, no trailing slash). Date `Sep 2025`.
 - `deezcord.md`: body and tags from §4. Repo and live links unchanged.
 
 Site: `email: cjlegaspi60@gmail.com`, `statusMessage: Available for part-time freelance work`, `statusState: Online`, `statusColor: green`. Other fields unchanged.
@@ -133,8 +133,8 @@ Skills: `sveltekit` name becomes `SvelteKit`. `postgresql` name becomes `Postgre
 | frameworks | `sveltekit` 1 (SvelteKit, primary), `astro` 2 (Astro, primary), `expressjs` 3 (Express.js, primary), `nextjs` 4 (NextJS, primary), `react` 5 (React, primary), `tailwindcss` 6 (TailwindCSS, primary), `vuejs` 7 (VueJS, familiar) |
 | tools | `postgresql` 1 (PostgreSQL, primary), `docker` 2 (Docker, primary), `cloudflare` 3 (Cloudflare, primary), `drizzle-orm` 4 (Drizzle ORM, primary), `firebase` 5 (Firebase, primary), `git` 6 (Git, primary), `linux-os` 7 (`Linux [ OS ]`, primary), `linux-server-debian` 8 (`Linux [ Server: "Debian" ]`, primary), `nodejs` 9 (Node.js, primary), `supabase` 10 (Supabase, primary), `mysql` 11 (MySQL, familiar), `sentry` 12 (Sentry, familiar) |
 
-Hero icons after US4, in file order: typescript, python, svelte, astro, nextdotjs, react, postgresql, docker, cloudflare, supabase (10 icons).
+Hero icons after US4, in hero order (group, then sort position): typescript, python, svelte, astro, nextdotjs, react, postgresql, docker, cloudflare, supabase (10 icons).
 
-Hero icons after US1 (export file order, `TECH_MAP` unchanged): python, svelte, typescript, nextdotjs, react, cloudflare, postgresql, supabase (8 icons).
+Hero icons after US1 (hero order, `TECH_MAP` unchanged): python, svelte, typescript, nextdotjs, react, cloudflare, postgresql, supabase (8 icons).
 
-Move the lines too, not only the numbers: the hero reads file order (research R5). After the edit, each group's lines are in sort order, and the groups stay in the order languages, frameworks, tools.
+Write each group's lines in sort order, and keep the groups in the order languages, frameworks, tools. The hero does not read line order (research R5), so moving lines does not change the hero.

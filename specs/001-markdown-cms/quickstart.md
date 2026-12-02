@@ -52,5 +52,5 @@ Record the result in the PR.
 
 - The deploy workflow runs with no Firebase secrets. Check that the live site matches step 5.
 - Revoke the GitHub personal access token that the old `/admin` deploy control kept in browser `localStorage` under `GITHUB_PAT`: delete it on GitHub (Settings, Developer settings, Personal access tokens). Then, in each browser that used `/admin`, clear site data for https://hyusecs.github.io (or run `localStorage.removeItem('GITHUB_PAT')` in its console).
-- Follow-up: amend the constitution (stack line, principle IV) with `/stratum:st-constitution` (spec Assumptions).
+- Follow-up: amend the constitution (stack line, principles IV and V) with `/stratum:st-constitution` (spec Assumptions).
 - Keep the `PUBLIC_FIREBASE_*` repo secrets and the Firebase project until the live check above passes. A rollback (revert of the merge) needs them, and a revert also drops the US4 content updates (plan.md §Rollback). Only after the live check may the owner delete the secrets. Deleting the Firebase project is a later owner decision.

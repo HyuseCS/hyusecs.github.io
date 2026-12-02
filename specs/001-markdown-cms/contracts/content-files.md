@@ -63,7 +63,7 @@ typescript:
   order: 1
 ```
 
-`group`: `languages`, `frameworks` or `tools`. `level`: `primary` or `familiar`. The hero icon ring uses `primary` skills in the order they appear in this file.
+`group`: `languages`, `frameworks` or `tools`. `level`: `primary` or `familiar`. The hero icon ring uses `primary` skills in the Skills section order: group, then `order`, then key. The line order in this file does not change the hero.
 
 ## site.yaml
 
