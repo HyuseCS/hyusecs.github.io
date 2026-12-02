@@ -7,7 +7,8 @@
 The site is a static Astro build served by GitHub Pages at `https://hyusecs.github.io`.
 
 - Every page MUST build to static files with `bun run build`. No server runtime.
-- Live data (GitHub telemetry, CMS content) MUST load from the client or at build time.
+- Site content MUST come from the Markdown and YAML files in `src/content/`, read at build time.
+- Live data (GitHub telemetry) MUST load from the client or at build time.
 - Asset paths MUST work under `base: '/'` and the `assets` build folder set in
   `astro.config.mjs`.
 
@@ -28,25 +29,24 @@ The site is a static Astro build served by GitHub Pages at `https://hyusecs.gith
 
 Rationale: the audience includes recruiters on any device and engineers who notice.
 
-### IV. Secrets and Firebase
+### IV. Secrets
 
 - `.env` MUST NOT be committed, and agents MUST NOT edit it. The user owns env files.
-- Only Firebase client config may ship to the browser. Service keys and admin credentials MUST
-  NOT appear in `src/`, `public/` or `dist/`.
-- Admin pages and every write to Firebase MUST require Firebase Auth. Firebase security rules
-  are the trust boundary, not the client code.
+- Tokens and keys MUST NOT appear in `src/`, `public/` or `dist/`. Build secrets such as
+  `GH_TOKEN` come only from the build environment.
 
 ### V. Simplicity
 
 - Build the smallest change that does the job. No speculative features or abstractions.
-- Reuse what exists in `src/lib/firebase/`, `src/components/` and `src/layouts/` before writing
-  new code.
-- No new npm dependency without the user's OK. Prefer Astro, Tailwind, Firebase or a platform
-  feature first.
+- Reuse what exists in `src/lib/`, `src/components/` and `src/layouts/` before writing new code.
+- No new npm dependency without the user's OK. Prefer Astro, Tailwind or a platform feature
+  first.
 
 ## Technology Stack
 
-- Astro 7, Tailwind CSS 4 (Vite plugin), TypeScript, Firebase 12.
+- Astro 7, Tailwind CSS 4 (Vite plugin), TypeScript.
+- Content: Astro content collections in `src/content/`, checked by the schemas in
+  `src/content.config.ts`.
 - Bun installs packages and runs scripts. `bun.lock` is the only lockfile.
 - Node `>=22.12.0`, as `package.json` `engines` says.
 - Deploy: `.github/workflows/deploy.yml` on push to `main`.
@@ -68,4 +68,4 @@ Rationale: the audience includes recruiters on any device and engineers who noti
   PATCH for wording.
 - Every review (st-review, pull request) checks the change against these principles.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-03
