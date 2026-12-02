@@ -5,7 +5,7 @@ Run from the repo root on branch `markdown-cms`. Do not edit `.env`. File rules:
 ## 1. Prerequisites
 
 - Bun 1.4 or later, Node `>=22.12.0`, `bun install` done.
-- No Firebase key is needed. The test copies have no `.env`.
+- No Firebase key is needed. The test copies have no `.env`, and the harness removes `PUBLIC_FIREBASE_*` and `GH_TOKEN` from the env that Bun loads from the repo `.env` (research R6).
 
 ## 2. Proof of done
 
@@ -51,5 +51,6 @@ Record the result in the PR.
 ## 6. After merge
 
 - The deploy workflow runs with no Firebase secrets. Check that the live site matches step 5.
-- Follow-up: amend the constitution (stack line, principle IV) with `/stratum:st-constitution` (handoff D7).
-- The owner may delete the `PUBLIC_FIREBASE_*` repo secrets and, later, the Firebase project (Q4).
+- Revoke the GitHub personal access token that the old `/admin` deploy control kept in browser `localStorage` under `GITHUB_PAT`: delete it on GitHub (Settings, Developer settings, Personal access tokens). Then, in each browser that used `/admin`, clear site data for https://hyusecs.github.io (or run `localStorage.removeItem('GITHUB_PAT')` in its console).
+- Follow-up: amend the constitution (stack line, principle IV) with `/stratum:st-constitution` (spec Assumptions).
+- Keep the `PUBLIC_FIREBASE_*` repo secrets and the Firebase project until the live check above passes. A rollback (revert of the merge) needs them, and a revert also drops the US4 content updates (plan.md §Rollback). Only after the live check may the owner delete the secrets. Deleting the Firebase project is a later owner decision.

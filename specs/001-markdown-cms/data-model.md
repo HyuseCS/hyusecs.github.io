@@ -114,18 +114,18 @@ Site: the export `config` values, without `updatedAt`.
 
 ## Content: state after User Story 4 (approved updates)
 
-Plan decisions D2 = A and D3 = A (2026-12-02) set the values below.
+plan D2 = A and plan D3 = A (defined in plan.md) set the values below.
 
 Projects, `order` 1 to 9 (G1): `radius` 1, `hris` 2 (new file), `parasat` 3, `jrjc` 4, `deezcord` 5, `jojo-mobile` 6, `border-tech` 7, `library-management` 8, `happsay` 9.
 
 - `hris.md`: title, body and tags from `content-updates.md` §1. `date: "2026"` (G4). No `repoUrl`, no `liveUrl`.
-- `parasat.md`: title and body from §2. `liveUrl: https://parasat.tv`. No `repoUrl` (G2). `date: August 2026 - Present`. `tags: [Astro, TailwindCSS, NestJS, PostgreSQL, Docker]` (D3).
-- `jrjc.md`: title, body and tags from §3. `repoUrl: https://github.com/seodowa/JRJC`. `liveUrl: https://jrjc.vercel.app` (D3, no trailing slash). Date `Sep 2025`.
+- `parasat.md`: title and body from §2. `liveUrl: https://parasat.tv`. No `repoUrl` (G2). `date: August 2026 - Present`. `tags: [Astro, TailwindCSS, NestJS, PostgreSQL, Docker]` (plan D3).
+- `jrjc.md`: title, body and tags from §3. `repoUrl: https://github.com/seodowa/JRJC`. `liveUrl: https://jrjc.vercel.app` (plan D3, no trailing slash). Date `Sep 2025`.
 - `deezcord.md`: body and tags from §4. Repo and live links unchanged.
 
 Site: `email: cjlegaspi60@gmail.com`, `statusMessage: Available for part-time freelance work`, `statusState: Online`, `statusColor: green`. Other fields unchanged.
 
-Skills: `sveltekit` name becomes `SvelteKit`. `postgresql` name becomes `PostgreSQL`. `astro` level becomes `primary`. New key `docker`: `name: Docker`, `group: tools`, `level: primary`. Lead skills get the lowest `order` in their groups: `typescript` 1; `sveltekit` 1, `astro` 2; `postgresql` 1, `docker` 2. The export `order: 0` on `cpp`, `java` and `python` goes away. Every skill gets a number (D2): the leads first, then today's visible order (primary first, then A-Z by `localeCompare`, as `Skills.astro:17-22` sorts today).
+Skills: `sveltekit` name becomes `SvelteKit`. `postgresql` name becomes `PostgreSQL`. `astro` level becomes `primary`. New key `docker`: `name: Docker`, `group: tools`, `level: primary`. Lead skills get the lowest `order` in their groups: `typescript` 1; `sveltekit` 1, `astro` 2; `postgresql` 1, `docker` 2. The export `order: 0` on `cpp`, `java` and `python` goes away. Every skill gets a number (plan D2): the leads first, then today's visible order (primary first, then A-Z by `localeCompare`, as `Skills.astro:17-22` sorts today).
 
 | Group | Key: order (name, level) |
 |-------|--------------------------|
