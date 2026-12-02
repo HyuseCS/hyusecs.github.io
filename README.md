@@ -1,46 +1,30 @@
-# Astro Starter Kit: Basics
+# hyusecs.github.io
+
+A static Astro portfolio, live at https://hyusecs.github.io. GitHub Actions builds and deploys it on each push to `main`.
+
+## Edit content
+
+All content is in files. Edit a file, then commit it.
+
+| File | Holds |
+|------|-------|
+| `src/content/projects/*.md` | One project per file |
+| `src/content/experience/*.md` | One job per file |
+| `src/content/education/*.md` | One school per file |
+| `src/content/skills.yaml` | All skills, one key per skill |
+| `src/content/site.yaml` | Contact details, résumé link and status, under the `site` key |
+
+Each `.md` file has fields between `---` lines at the top, then a body. The body is shown as plain text. Line breaks are kept. Markdown syntax is not rendered.
+
+Quote a value that YAML could read as a number or date (`"2026"`, `"2026-06"`), or that has `: `, `[`, `]`, `"` or `#`.
+
+The field rules are in `specs/001-markdown-cms/contracts/content-files.md`.
+
+Check your edit before you commit:
 
 ```sh
-npm create astro@latest -- --template basics
+bunx astro check
+bun run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Both must pass with no errors. An error names the file and the field to fix.
