@@ -87,12 +87,20 @@ try {
 </section>
 
 <script>
-  const tagScroll = () => document.querySelectorAll<HTMLElement>('.project-tags').forEach((el) => {
-    if (el.scrollHeight > el.clientHeight + 1) el.tabIndex = 0;
-    else el.removeAttribute('tabindex');
+  const descs = document.querySelectorAll<HTMLElement>('.project-desc');
+  const measure = () => descs.forEach((el) => {
+    const scrolls = el.scrollHeight > el.clientHeight + 1;
+    if (scrolls) {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', el.dataset.label || '');
+    } else ['tabindex', 'role', 'aria-label'].forEach((a) => el.removeAttribute(a));
+    el.parentElement?.toggleAttribute('data-overflow', scrolls && el.scrollTop + el.clientHeight < el.scrollHeight - 1);
   });
-  tagScroll();
-  window.addEventListener('resize', tagScroll);
+  descs.forEach((el) => el.addEventListener('scroll', measure, { passive: true }));
+  measure();
+  document.fonts?.ready.then(measure);
+  window.addEventListener('resize', measure);
 
   const track = document.getElementById('projects-track');
   const controls = document.getElementById('projects-controls');
