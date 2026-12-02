@@ -7,7 +7,7 @@ export async function getSystemConfig() {
     statusMessage: 'System operational.',
     statusState: 'Online',
     statusColor: 'green',
-    email: 'christianjohn.legaspi@ustp.edu.ph',
+    email: 'cjlegaspi60@gmail.com',
     location: 'Cagayan de Oro City, Philippines',
     phone: '+63 968 301 3514'
   };
