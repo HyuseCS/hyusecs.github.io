@@ -1,8 +1,6 @@
 ---
-import { getSystemConfig } from '../lib/firebase/config';
-
-const config = await getSystemConfig();
-const resumeUrl = config.resumeUrl;
+import { getEntry } from 'astro:content';
+const { resumeUrl } = (await getEntry('site', 'site'))!.data;
 
 // Dynamic Version Calculation (vAge.MonthsOld)
 const birthDate = new Date('2004-03-03');

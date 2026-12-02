@@ -1,35 +1,9 @@
 ---
 import ProjectCard from './ProjectCard.astro';
-import { db } from '../lib/firebase/client';
-import { collection, getDocs, query, orderBy, type DocumentData } from 'firebase/firestore';
+import { getCollection } from 'astro:content';
+import { byOrder } from '../lib/order';
 
-let projects: DocumentData[] = [];
-
-try {
-  // Only attempt Firestore fetch if we have the config
-  if (import.meta.env.PUBLIC_FIREBASE_API_KEY) {
-    const projectsCol = collection(db, 'projects');
-    const projectsQuery = query(projectsCol, orderBy('order', 'asc'));
-    const projectsSnapshot = await getDocs(projectsQuery);
-
-    if (!projectsSnapshot.empty) {
-      projects = projectsSnapshot.docs
-        .map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }))
-        .filter((p: DocumentData) => p.type === 'project' || !p.type);
-    } else {
-      console.warn("Firestore 'projects' collection is empty.");
-      projects = [];
-    }
-  } else {
-    projects = [];
-  }
-} catch (error) {
-  console.error("Error fetching projects from Firestore:", error);
-  projects = [];
-}
+const projects = (await getCollection('projects')).sort(byOrder);
 ---
 
 <section id="projects" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
@@ -59,14 +33,13 @@ try {
         >
           {projects.map((p) => (
             <ProjectCard
-              title={p.title}
-              date={p.date}
-              description={p.description}
-              tags={p.tags}
-              repoUrl={p.repoUrl}
-              liveUrl={p.liveUrl}
-              hasLiveUrl={p.hasLiveUrl}
-              staggerClass={p.staggerClass}
+              title={p.data.title}
+              date={p.data.date}
+              description={p.body?.trim()}
+              tags={p.data.tags}
+              repoUrl={p.data.repoUrl}
+              liveUrl={p.data.liveUrl}
+              staggerClass=""
               className="h-[32rem] lg:h-[31rem] w-[85%] only:w-full shrink-0 snap-start md:w-auto md:snap-align-none"
             />
           ))}

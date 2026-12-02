@@ -1,0 +1,560 @@
+{
+  "projects": [
+    {
+      "id": "1rGlAtuy7NH4J8cgsgbj",
+      "repoUrl": "https://github.com/potakaaa/jojo-mobile.git",
+      "hasLiveUrl": false,
+      "description": "As a core Full-Stack Engineer for the Jojo platform, I drove the development of a TanStack Start admin dashboard. Using a strict, spec-driven approach, I architected critical business systems, including a seamless mobile checkout flow, dynamic deal scheduling, and comprehensive staff identity management. Furthermore, I managed PostgreSQL schema migrations and hardened Node.js backend transaction logic to enforce strict Role-Based Access Control and reward exclusivity.",
+      "liveUrl": "",
+      "tags": [
+        "React 19",
+        "React Native",
+        "Expo",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Tailwind CSS"
+      ],
+      "date": "July 2026 - Present",
+      "staggerClass": "stagger-8",
+      "order": 1,
+      "type": "project",
+      "title": "Jojo Mobile System"
+    },
+    {
+      "id": "1sLpShffF31FWVfF42qC",
+      "type": "experience",
+      "dateDisplay": "SEP - DEC 2025",
+      "description": "• Developed most of the booking system’s management system; Live Dashboard, Booking management, Car management, and the Website’s Content Management System.\n• Stack: NextJS, Supabase, Vercel",
+      "updatedAt": "2026-07-21T13:35:27.426Z",
+      "startDate": "2025-09",
+      "title": "Full Stack Developer",
+      "subtitle": "JRJC Car Rental Booking System",
+      "createdAt": "2026-05-19T08:01:56.015Z"
+    },
+    {
+      "id": "2J8lVvPqS0TnGEyicnCs",
+      "description": "Maintenance and Development for Promotional Website for Parasat",
+      "hasLiveUrl": true,
+      "staggerClass": "stagger-9",
+      "type": "project",
+      "order": 0,
+      "repoUrl": "",
+      "title": "Parasat Website",
+      "liveUrl": "https://parasat.tv",
+      "tags": [
+        "Astro",
+        "TailwindCSS",
+        "NestJS",
+        "Postgresql"
+      ],
+      "date": "August 2026 - Present"
+    },
+    {
+      "id": "JJktKX3qB7axkY9F44BP",
+      "type": "project",
+      "tags": [
+        "React",
+        "Node.js",
+        "Express",
+        "Socket.io",
+        "Tailwind CSS",
+        "Supabase"
+      ],
+      "date": "May 2026",
+      "description": "A real-time chat application with Full-duplex Websocket communication.",
+      "hasLiveUrl": true,
+      "staggerClass": "stagger-6",
+      "title": "Deezcord",
+      "repoUrl": "https://github.com/seodowa/Deezcord.git",
+      "order": 1,
+      "liveUrl": "https://talk.deezcord.online/"
+    },
+    {
+      "id": "JQmdJUvW1aiAV8b9G2Sp",
+      "subtitle": "Bachelor of Science in Computer Science",
+      "description": "Parallel and Distributed Computing, Machine Learning, Software Development, Algorithms and Complexities, Theory of Automata, Networks and Communications, Information Assurance and Security",
+      "type": "education",
+      "updatedAt": "2026-05-19T08:10:33.855Z",
+      "rank": "Dean's Lister",
+      "createdAt": "2026-05-19T08:07:32.700Z",
+      "dateDisplay": "Class of 2027",
+      "title": "University of Science and Technology of Southern Philippines - Cagayan de Oro Campus",
+      "status": "Ongoing - 3rd Year",
+      "startDate": "2023-08"
+    },
+    {
+      "id": "O06lOQdzh3eJghAKnlh9",
+      "tags": [
+        "Java",
+        "PostgreSQL"
+      ],
+      "date": "May 2025",
+      "description": "Full-stack Developer. Developed the webcam QR scanning and recognition software natively using JavaFX and successfully integrated it into a local PostgreSQL database for efficient student record fetching.",
+      "hasLiveUrl": false,
+      "liveUrl": "",
+      "repoUrl": "https://github.com/Aguynamedkent7/Library_Management_System",
+      "type": "project",
+      "title": "Library Management & QR Scanner",
+      "staggerClass": "stagger-6",
+      "order": 3,
+      "className": "md:col-span-2 max-w-2xl w-full mx-auto"
+    },
+    {
+      "id": "S8AOSxtf7cl40HPVxNaC",
+      "title": "Radius by Parafiber Captive Portal System",
+      "type": "project",
+      "order": 0,
+      "date": "June 2026 - Present",
+      "tags": [
+        "TypeScript",
+        "Bun",
+        "SvelteKit",
+        "TailwindCSS 4",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Sentry",
+        "Playwright"
+      ],
+      "hasLiveUrl": false,
+      "description": "I engineered full-stack features for the Veent WiFi Portal, a monetized network administration platform, within a SvelteKit, PostgreSQL, and Bun-workspace monorepo. My core deliverables included an event-driven admin dashboard powered by Postgres LISTEN/NOTIFY, interactive Leaflet coverage maps, and strict infrastructure hardening via mandatory TOTP and atomic rate-limiting. To ensure robust reliability, I integrated per-AP hardware visibility using DHCP Option 82 and deployed comprehensive, PII-compliant Sentry observability.",
+      "repoUrl": "https://github.com/HyuseCS/Veent_WifiPortal.git",
+      "liveUrl": "",
+      "staggerClass": "stagger-8"
+    },
+    {
+      "id": "gVNgcUp27xXdPiAXDcKG",
+      "createdAt": "2026-05-19T08:05:13.241Z",
+      "subtitle": "Deezcord",
+      "type": "experience",
+      "startDate": "2026-05",
+      "description": "• Engineered a real-time concurrent chat system; Full-duplex WebSocket communication, Room and channel-based messaging, Live user presence, and Transactional MFA.\n• Stack: React, Node.js, Express, Socket.io, Tailwind CSS, Supabase",
+      "updatedAt": "2026-07-21T13:35:19.398Z",
+      "title": "Full Stack Developer",
+      "dateDisplay": "May 2026"
+    },
+    {
+      "id": "hgzPlFXkDvciX2PhkwvA",
+      "repoUrl": "https://github.com/Aguynamedkent7/Happsay_frontend",
+      "className": "",
+      "staggerClass": "stagger-6",
+      "date": "Jan 2025",
+      "tags": [
+        "React",
+        "Django REST"
+      ],
+      "title": "Happsay",
+      "hasLiveUrl": true,
+      "liveUrl": "https://happsay-frontend.vercel.app",
+      "type": "project",
+      "order": 4,
+      "description": "Frontend Developer & QA (Remote). Contributed to assessing quality and fixing last-minute UI/UX bugs in the frontend found through rigorous quality assurance testing."
+    },
+    {
+      "id": "mvpxavN6s3UsMWth4Drd",
+      "date": "June 2026 - Present",
+      "tags": [
+        "Rust",
+        "Kotlin",
+        "Slint"
+      ],
+      "description": "A phone to PC media ecosystem, where the phone will be used as an input point for media such as microphone, and soon video. Lampyris is the PC Hub; Sonus is the mobile app's gateway for microphone audio capture",
+      "hasLiveUrl": false,
+      "liveUrl": "",
+      "repoUrl": "https://github.com/hyusecs/Border-Tech.git",
+      "type": "project",
+      "title": "Border-Tech",
+      "staggerClass": "stagger-8",
+      "order": 2
+    },
+    {
+      "id": "nV11C477xnTuvSqDbrcT",
+      "createdAt": "2026-05-19T07:56:09.853Z",
+      "dateDisplay": "JAN - MAR 2025",
+      "subtitle": "Happsay",
+      "description": "• Frontend development and Quality Assurance testing of the app.\n• Stack: React, Django REST, Supabase, Vercel",
+      "startDate": "2025-01",
+      "updatedAt": "2026-05-19T08:00:27.670Z",
+      "title": "Frontend Developer & QA Engineer",
+      "type": "experience"
+    },
+    {
+      "id": "nuykZugt14lGCkrWPIp3",
+      "startDate": "2026-06",
+      "title": "Full Stack Developer",
+      "createdAt": "2026-07-21T13:35:00.469Z",
+      "description": "• Engineered a Fully-Function Captive Wifi Portal System with Payment Integration, Administrative Dashboard, Incident Management System, Content Management System, SMTP and SMS Integration, Staff Management System, etc.\n• Developed an Admin Dashboard for a Fastfood mobile application.",
+      "dateDisplay": "June - July 2026",
+      "subtitle": "Veent Apps Inc.",
+      "updatedAt": "2026-07-21T13:54:29.708Z",
+      "type": "experience"
+    },
+    {
+      "id": "uVhncAM71JKFCHwo9T22",
+      "tags": [
+        "NextJS",
+        "Supabase",
+        "Vercel"
+      ],
+      "date": "Sep 2025",
+      "className": "",
+      "type": "project",
+      "description": "Full-stack Developer (Remote). Developed the booking system's management panel, Live Dashboard, Car Management module, and the Website's Content Management System.",
+      "repoUrl": "https://github.com/seodowa/JRJC",
+      "title": "JRJC Car Rental Booking",
+      "staggerClass": "stagger-6",
+      "hasLiveUrl": true,
+      "order": 2,
+      "liveUrl": "https://jrjc.vercel.app/"
+    },
+    {
+      "id": "xsDzXvQvFlD8nY3SZV9V",
+      "dateDisplay": "May 2025",
+      "description": "• Developed the webcam QR scanning and recognition functionality of the software and integrated it into a local database.\n• Stack: Java, PostgreSQL",
+      "startDate": "2025-05",
+      "title": "Full Stack Developer",
+      "createdAt": "2026-05-19T08:00:37.795Z",
+      "subtitle": "Biboy Book Keeping Co.",
+      "type": "experience",
+      "updatedAt": "2026-07-21T13:35:37.539Z"
+    }
+  ],
+  "skills": [
+    {
+      "id": "0Nvc9Ro8Jz8S6w7MKKMN",
+      "name": "Sentry",
+      "category": "tools",
+      "level": "familiar"
+    },
+    {
+      "id": "1sfvvhJ1YdRSJys9eVZl",
+      "name": "Postgresql",
+      "level": "primary",
+      "category": "tools"
+    },
+    {
+      "id": "1yHstbSDe48X3jhUhBmt",
+      "level": "primary",
+      "name": "React",
+      "category": "frameworks"
+    },
+    {
+      "id": "2UfJ73k9KEPIO3uYGyLF",
+      "name": "C++",
+      "category": "languages",
+      "order": 0,
+      "level": "familiar"
+    },
+    {
+      "id": "2a0uLg08UPOzRKBYUEwG",
+      "level": "familiar",
+      "name": "CustomTkinter",
+      "order": 6,
+      "category": "frontend"
+    },
+    {
+      "id": "2nimoF9Cg4qmKe6YxUvu",
+      "name": "C++",
+      "category": "backend",
+      "order": 9,
+      "level": "familiar"
+    },
+    {
+      "id": "3ghawOWv5mtQPdEcOTCy",
+      "category": "frameworks",
+      "name": "Sveltekit",
+      "level": "primary"
+    },
+    {
+      "id": "4CnQ5RXCLr6gKmWL7nxn",
+      "order": 18,
+      "name": "Cloudflare",
+      "level": "familiar",
+      "category": "infra"
+    },
+    {
+      "id": "70t4xHOG8Qbc06WkXGkw",
+      "name": "Supabase",
+      "level": "primary",
+      "category": "infra",
+      "order": 12
+    },
+    {
+      "id": "76sa80YQtrYzcW2iI6VA",
+      "name": "Linux [ Server: \"Debian\" ]",
+      "level": "primary",
+      "category": "tools"
+    },
+    {
+      "id": "9CJ2tLIvTkmEpN8Bshd1",
+      "name": "Tailscale",
+      "level": "familiar",
+      "category": "infra",
+      "order": 19
+    },
+    {
+      "id": "9XhDGtWWMrW99MluFuWJ",
+      "level": "primary",
+      "category": "languages",
+      "order": 0,
+      "name": "Java"
+    },
+    {
+      "id": "ATsaN1rDRMpIejQgsjDM",
+      "level": "primary",
+      "category": "languages",
+      "name": "HTML"
+    },
+    {
+      "id": "BLjxtukDzQoufvn07fJN",
+      "name": "ReactTS",
+      "order": 1,
+      "category": "frontend",
+      "level": "primary"
+    },
+    {
+      "id": "Cd6Js7BXo0AVTKeaAQbq",
+      "category": "languages",
+      "level": "familiar",
+      "name": "PHP"
+    },
+    {
+      "id": "Cjq6Ydwms7oz9meHLisC",
+      "category": "libraries",
+      "name": "Tkinter",
+      "level": "familiar"
+    },
+    {
+      "id": "FjPHSB00PqbS7DP5pjQo",
+      "level": "familiar",
+      "category": "languages",
+      "name": "Kotlin"
+    },
+    {
+      "id": "Hl8N3MvzmeaJEZ2sAIh8",
+      "level": "primary",
+      "name": "Node.js",
+      "category": "tools"
+    },
+    {
+      "id": "Ihr7k8bKnd0S7bNAGEpj",
+      "level": "primary",
+      "name": "Python",
+      "order": 7,
+      "category": "backend"
+    },
+    {
+      "id": "Kc4b901ovddCMhUlfHww",
+      "order": 4,
+      "name": "Astro",
+      "level": "familiar",
+      "category": "frontend"
+    },
+    {
+      "id": "Le2krUdKbffyQ1IqIWo9",
+      "level": "primary",
+      "category": "frontend",
+      "name": "NextJS",
+      "order": 2
+    },
+    {
+      "id": "MratYW7l19Q0ZUpWuBUu",
+      "order": 3,
+      "level": "familiar",
+      "name": "VueJS",
+      "category": "frontend"
+    },
+    {
+      "id": "Nv4soZ7FjaIs0Wa6RDUd",
+      "name": "Java",
+      "order": 8,
+      "category": "backend",
+      "level": "primary"
+    },
+    {
+      "id": "PVKmqRFTKl9Oz9uTW8bF",
+      "level": "primary",
+      "category": "libraries",
+      "name": "ShadCN"
+    },
+    {
+      "id": "PlElSlSziZDXMS6xv8Kd",
+      "order": 14,
+      "category": "infra",
+      "name": "MySQL",
+      "level": "primary"
+    },
+    {
+      "id": "S8ICGcwfgmEq1Vi814t5",
+      "name": "Git",
+      "level": "primary",
+      "category": "tools"
+    },
+    {
+      "id": "UEM4CbcHknMndDJSW3i3",
+      "level": "primary",
+      "name": "Linux [ OS ]",
+      "category": "tools"
+    },
+    {
+      "id": "UkAiOGjEhAh9CKlOITeP",
+      "name": "Express.js",
+      "level": "primary",
+      "category": "frameworks"
+    },
+    {
+      "id": "WsNlDWI0shEFPhRgYg7H",
+      "level": "familiar",
+      "name": "Debian/Ubuntu Server",
+      "order": 16,
+      "category": "infra"
+    },
+    {
+      "id": "XpstzQnyq0bcyTWWvlyi",
+      "category": "infra",
+      "order": 17,
+      "level": "familiar",
+      "name": "Nginx"
+    },
+    {
+      "id": "YGArLuoxdzNMlh0ABc9J",
+      "name": "VueJS",
+      "level": "familiar",
+      "category": "frameworks"
+    },
+    {
+      "id": "Yn1Md92AwegHT72GalQ4",
+      "name": "Supabase",
+      "category": "tools",
+      "level": "primary"
+    },
+    {
+      "id": "ZiS5ukWhYREpyA8H4Zfc",
+      "name": "TypeScript",
+      "category": "languages",
+      "level": "primary"
+    },
+    {
+      "id": "Zn8hVDOGcCI2a8NrzK2C",
+      "order": 6,
+      "category": "frontend",
+      "name": "JavaScript",
+      "level": "primary"
+    },
+    {
+      "id": "Zn9j36HpUfKLmNJHwwN3",
+      "category": "backend",
+      "order": 10,
+      "name": "JavaFX",
+      "level": "familiar"
+    },
+    {
+      "id": "bgls5yPA23SchBl9yH9F",
+      "level": "familiar",
+      "category": "infra",
+      "order": 13,
+      "name": "MariaDB"
+    },
+    {
+      "id": "gp2gnCYAhOH0dlfqQi8d",
+      "name": "TailwindCSS",
+      "level": "primary",
+      "category": "frameworks"
+    },
+    {
+      "id": "jJGsKThSV6bEi7HVPPiZ",
+      "name": "Svelte",
+      "level": "primary",
+      "category": "languages"
+    },
+    {
+      "id": "ll14Ug2MrUGqZFQt3MbJ",
+      "category": "frameworks",
+      "name": "Astro",
+      "level": "familiar"
+    },
+    {
+      "id": "lqO18ZyWc9g0R6x6stUP",
+      "level": "primary",
+      "order": 0,
+      "category": "languages",
+      "name": "Python"
+    },
+    {
+      "id": "n38IZCjO7YVOti4oiap2",
+      "level": "primary",
+      "category": "languages",
+      "name": "CSS"
+    },
+    {
+      "id": "oH5n3AUyW1ipLsKNwPeU",
+      "level": "primary",
+      "category": "frameworks",
+      "name": "NextJS"
+    },
+    {
+      "id": "op6gjGcFLeHjOlgyOAiF",
+      "level": "primary",
+      "category": "tools",
+      "name": "Drizzle ORM"
+    },
+    {
+      "id": "rEUfcWEIMEK2SmRAjxrD",
+      "name": "PostgreSQL",
+      "category": "infra",
+      "level": "primary",
+      "order": 15
+    },
+    {
+      "id": "t7RfYlWRvODYWZHcnrMw",
+      "category": "languages",
+      "name": "JavaScript",
+      "level": "familiar"
+    },
+    {
+      "id": "vA0fVdjArPvr4g6wYbEN",
+      "level": "familiar",
+      "category": "tools",
+      "name": "MySQL"
+    },
+    {
+      "id": "whcU7KUOKKSCVaN15wpW",
+      "order": 5,
+      "category": "frontend",
+      "level": "primary",
+      "name": "HTML/CSS"
+    },
+    {
+      "id": "wpcP52HgjBlY7T2cl5UI",
+      "category": "tools",
+      "name": "Firebase",
+      "level": "primary"
+    },
+    {
+      "id": "y5wbpwWKLNuZng52G8F8",
+      "category": "libraries",
+      "name": "JavaFX",
+      "level": "familiar"
+    },
+    {
+      "id": "yzxBVbdTFM64R8jFa1Bq",
+      "level": "primary",
+      "category": "tools",
+      "name": "Cloudflare"
+    }
+  ],
+  "config": {
+    "email": "christianjohn.legaspi@1.ustp.edu.ph",
+    "updatedAt": "2026-07-27T11:03:30.200Z",
+    "ongoingProjectTitle": "Jojo Mobile",
+    "resumeUrl": "/LEGASPI_RESUME.pdf",
+    "ongoingProjectStatus": "ALPHA_BUILD",
+    "phone": "+63 968 301 3514",
+    "statusColor": "yellow",
+    "statusMessage": "Employed (Probationary)",
+    "statusState": "Online",
+    "ongoingProjectDesc": "Developing an Administration Module for Jojo Potato Mobile App",
+    "location": "Cagayan de Oro City, Philippines"
+  }
+}

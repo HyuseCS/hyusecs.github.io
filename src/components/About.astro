@@ -1,6 +1,5 @@
 ---
-import { db } from '../lib/firebase/client';
-import { doc, getDoc, collection, getDocs, type DocumentData } from 'firebase/firestore';
+import { getCollection, getEntry } from 'astro:content';
 
 const startYear = 2023;
 const now = new Date();
@@ -17,54 +16,17 @@ const yearSuffix = (y: number) => {
 
 const currentYearDisplay = yearSuffix(academicYear);
 
-let ongoingProject = {
-  title: 'Portfolio_System_Refactor',
-  status: 'STABLE_BUILD',
-  desc: 'Implementing "The System Monitor" design language and automated telemetry.'
+const site = (await getEntry('site', 'site'))!.data;
+const ongoingProject = {
+  title: site.ongoingProjectTitle,
+  status: site.ongoingProjectStatus,
+  desc: site.ongoingProjectDesc
 };
 
-let experiences: DocumentData[] = [];
-let educations: DocumentData[] = [];
+const experiences = (await getCollection('experience')).sort((a, b) => b.data.startDate.localeCompare(a.data.startDate));
+const educations = (await getCollection('education')).sort((a, b) => b.data.startDate.localeCompare(a.data.startDate));
 
-try {
-  if (import.meta.env.PUBLIC_FIREBASE_API_KEY) {
-    // 1. Fetch Ongoing Project
-    const configRef = doc(db, 'system', 'config');
-    const configSnap = await getDoc(configRef);
-    if (configSnap.exists()) {
-      const data = configSnap.data();
-      if (data.ongoingProjectTitle) {
-        ongoingProject = {
-          title: data.ongoingProjectTitle,
-          status: data.ongoingProjectStatus || 'ACTIVE',
-          desc: data.ongoingProjectDesc || ''
-        };
-      }
-    }
-
-    // 2. Fetch Content and filter/sort in-memory to avoid composite index requirements
-    const contentCol = collection(db, 'projects');
-    const contentSnap = await getDocs(contentCol);
-
-    if (!contentSnap.empty) {
-      const allContent = contentSnap.docs.map(d => d.data());
-
-      // Filter & Sort Experience
-      experiences = allContent
-        .filter(item => item.type === 'experience')
-        .sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
-
-      // Filter & Sort Education
-      educations = allContent
-        .filter(item => item.type === 'education')
-        .sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
-    }
-  }
-} catch (e) {
-  console.error("Failed to fetch dynamic content", e);
-}
-
-const bullets = (text?: string) => (text || '').split('\n').map((b) => b.replace(/^•\s*/, '').trim()).filter(Boolean);
+const bullets = (text?: string) => (text || '').split('\n').map((b) => b.replace(/^[-•]\s*/, '').trim()).filter(Boolean);
 ---
 
 <section id="about" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
@@ -90,12 +52,12 @@ const bullets = (text?: string) => (text || '').split('\n').map((b) => b.replace
           <div class="p-4 sm:p-5 space-y-8">
             {experiences.length > 0 ? experiences.map((exp) => (
               <article class="grid grid-cols-1 sm:grid-cols-[7rem_minmax(0,1fr)] gap-2 sm:gap-6 group">
-                <p class="text-xs text-text-dim sm:mt-1 uppercase">{exp.dateDisplay}</p>
+                <p class="text-xs text-text-dim sm:mt-1 uppercase">{exp.data.dateDisplay}</p>
                 <div class="min-w-0">
-                  <h4 class="text-text-primary font-bold text-base group-hover:text-binary-green transition-colors [overflow-wrap:break-word]">{exp.title}</h4>
-                  {exp.subtitle && <p class="text-text-dim text-xs uppercase font-bold mt-1 mb-3">{exp.subtitle}</p>}
+                  <h4 class="text-text-primary font-bold text-base group-hover:text-binary-green transition-colors [overflow-wrap:break-word]">{exp.data.title}</h4>
+                  {exp.data.subtitle && <p class="text-text-dim text-xs uppercase font-bold mt-1 mb-3">{exp.data.subtitle}</p>}
                   <ul class="space-y-2 text-sm text-text-dim leading-relaxed">
-                    {bullets(exp.description).map((bullet) => (
+                    {bullets(exp.body).map((bullet) => (
                       <li class="flex gap-2">
                         <span class="text-binary-green font-bold" aria-hidden="true">›</span>
                         <span class="min-w-0 [overflow-wrap:break-word]">{bullet}</span>
@@ -150,28 +112,28 @@ const bullets = (text?: string) => (text || '').split('\n').map((b) => b.replace
               {educations.length > 0 ? educations.map((edu) => (
                 <article class="grid grid-cols-1 gap-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-xs text-text-dim uppercase">{edu.dateDisplay}</p>
-                    {edu.rank && (
+                    <p class="text-xs text-text-dim uppercase">{edu.data.dateDisplay}</p>
+                    {edu.data.rank && (
                       <p class="text-xs text-caution-yellow font-bold uppercase px-2 py-0.5 border border-caution-yellow/30 bg-caution-yellow/5">
-                        {edu.rank}
+                        {edu.data.rank}
                       </p>
                     )}
                   </div>
                   <div class="space-y-3">
                     <div>
-                      <h4 class="text-text-primary font-bold text-base [overflow-wrap:break-word]">{edu.title}</h4>
-                      {edu.subtitle && <p class="text-text-dim text-xs uppercase font-bold mt-1">{edu.subtitle}</p>}
+                      <h4 class="text-text-primary font-bold text-base [overflow-wrap:break-word]">{edu.data.title}</h4>
+                      {edu.data.subtitle && <p class="text-text-dim text-xs uppercase font-bold mt-1">{edu.data.subtitle}</p>}
                     </div>
-                    {edu.status && (
+                    {edu.data.status && (
                       <div class="border border-system-border p-2 bg-layer-2/50 flex flex-wrap justify-between items-center gap-2 text-xs">
                         <span class="text-text-dim uppercase">Current_Level</span>
-                        <span class="text-binary-green">{edu.status}</span>
+                        <span class="text-binary-green">{edu.data.status}</span>
                       </div>
                     )}
-                    {edu.description && (
+                    {edu.body?.trim() && (
                       <p class="text-sm text-text-dim leading-relaxed bg-obsidian/30 p-3 border-l border-system-border">
                         <span class="text-binary-green font-bold mr-2">QUERY:</span>
-                        {edu.description}
+                        {edu.body.trim()}
                       </p>
                     )}
                   </div>
