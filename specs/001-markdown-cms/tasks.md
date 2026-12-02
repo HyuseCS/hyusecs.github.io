@@ -83,7 +83,7 @@ description: "Task list for 001-markdown-cms"
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Write `tests/content-check.test.js` (FR-004, FR-005, SC-003, SC-004). Each case gets its own `makeTempSite()`, edits files in that copy only, and has timeout 180000 ms. Cases may run at the same time. "Warm" means: run `astro(dir, ['check'])` once and expect 0 before the edit. Expect `code !== 0` and the listed text in `out`:
+- [X] T017 [P] [US2] Write `tests/content-check.test.js` (FR-004, FR-005, SC-003, SC-004). Each case gets its own `makeTempSite()`, edits files in that copy only, and has timeout 180000 ms. Cases may run at the same time. "Warm" means: run `astro(dir, ['check'])` once and expect 0 before the edit. Expect `code !== 0` and the listed text in `out`:
   1. No edit: `check` exits 0 (negative control).
   2. `src/content/projects/radius.md` without the `title:` line: `radius`, `title`.
   3. `radius.md` with `order: "first"`: `order`.
@@ -105,7 +105,7 @@ description: "Task list for 001-markdown-cms"
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] After T017: `src/content.config.ts`: change every `z.object` to `z.strictObject`. Add `requiredFile(path, ...ids)`: `const inner = file(path)`; return `{ name: 'required-file', load: async (ctx) => { ctx.store.clear(); await inner.load(ctx); if (ctx.store.keys().length === 0) throw new Error(\`${path}: missing, unreadable or empty\`); for (const id of ids) if (!ctx.store.has(id)) throw new Error(\`${path}: top-level key "${id}" is missing\`); } }` (type `ctx` as `Parameters<typeof inner.load>[0]`). Use `requiredFile('src/content/skills.yaml')` and `requiredFile('src/content/site.yaml', 'site')`. Research R2. Security: plan.md S5. Owns: `src/content.config.ts`. Test: `bunx astro check && bun test ./tests/content-check.test.js`.
+- [X] T019 [US2] After T017: `src/content.config.ts`: change every `z.object` to `z.strictObject`. Add `requiredFile(path, ...ids)`: `const inner = file(path)`; return `{ name: 'required-file', load: async (ctx) => { ctx.store.clear(); await inner.load(ctx); if (ctx.store.keys().length === 0) throw new Error(\`${path}: missing, unreadable or empty\`); for (const id of ids) if (!ctx.store.has(id)) throw new Error(\`${path}: top-level key "${id}" is missing\`); } }` (type `ctx` as `Parameters<typeof inner.load>[0]`). Use `requiredFile('src/content/skills.yaml')` and `requiredFile('src/content/site.yaml', 'site')`. Research R2. Security: plan.md S5. Owns: `src/content.config.ts`. Test: `bunx astro check && bun test ./tests/content-check.test.js`.
 - [X] T020 [US2] After T018: replace all of `README.md` with a short project intro and an `## Edit content` section: a table of which file holds what (the 5 paths in contracts/content-files.md), "the body is shown as plain text", the quoting rule, and how to check: `bunx astro check`, then `bun run build`. Owns: `README.md`. Test: `bun test ./tests/readme.test.js`.
 
 **Checkpoint**: both US2 tests pass. `bun test ./tests/site-output.test.js` still passes.

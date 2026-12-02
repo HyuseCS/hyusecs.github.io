@@ -2,6 +2,19 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+function requiredFile(path: string, ...ids: string[]) {
+  const inner = file(path);
+  return {
+    name: 'required-file',
+    load: async (ctx: Parameters<typeof inner.load>[0]) => {
+      ctx.store.clear();
+      await inner.load(ctx);
+      if (ctx.store.keys().length === 0) throw new Error(`${path}: missing, unreadable or empty`);
+      for (const id of ids) if (!ctx.store.has(id)) throw new Error(`${path}: top-level key "${id}" is missing`);
+    },
+  };
+}
+
 const experienceFields = {
   title: z.string(),
   subtitle: z.string().optional(),
@@ -11,7 +24,7 @@ const experienceFields = {
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-  schema: z.object({
+  schema: z.strictObject({
     title: z.string(),
     date: z.string(),
     tags: z.array(z.string()),
@@ -23,12 +36,12 @@ const projects = defineCollection({
 
 const experience = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/experience' }),
-  schema: z.object(experienceFields),
+  schema: z.strictObject(experienceFields),
 });
 
 const education = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/education' }),
-  schema: z.object({
+  schema: z.strictObject({
     ...experienceFields,
     status: z.string().optional(),
     rank: z.string().optional(),
@@ -36,8 +49,8 @@ const education = defineCollection({
 });
 
 const skills = defineCollection({
-  loader: file('src/content/skills.yaml'),
-  schema: z.object({
+  loader: requiredFile('src/content/skills.yaml'),
+  schema: z.strictObject({
     name: z.string(),
     group: z.enum(['languages', 'frameworks', 'tools']),
     level: z.enum(['primary', 'familiar']),
@@ -46,8 +59,8 @@ const skills = defineCollection({
 });
 
 const site = defineCollection({
-  loader: file('src/content/site.yaml'),
-  schema: z.object({
+  loader: requiredFile('src/content/site.yaml', 'site'),
+  schema: z.strictObject({
     email: z.email(),
     phone: z.string(),
     location: z.string(),
