@@ -291,7 +291,7 @@ try {
         eventContainer.innerHTML = '';
         
         if(pushes.length === 0){
-           eventContainer.innerHTML = '<div class="text-caution-yellow flex flex-col p-4 border border-system-border bg-layer-2 rounded-sm col-span-1 border-dashed">// No recent push events found.</div>';
+           eventContainer.innerHTML = '<div class="text-text-dim p-4 border border-dashed border-system-border bg-layer-2 rounded-sm">// no public pushes lately. Older work is on <a href="https://github.com/hyuseCS" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 align-middle text-binary-green hover:underline">github.com/hyuseCS</a></div>';
         } else {
           const node = (tag, className, text) => {
             const n = document.createElement(tag);
@@ -316,7 +316,7 @@ try {
           });
         }
       } catch (err) {
-        eventContainer.innerHTML = '<div class="text-error p-4 border border-system-border bg-layer-2 rounded-sm flex items-center gap-2"><span class="text-error">✕</span> // Telemetry daemon offline (Rate limited Github REST API)</div>';
+        eventContainer.innerHTML = '<div class="text-text-dim p-4 border border-dashed border-system-border bg-layer-2 rounded-sm">// live feed unavailable right now. See recent work on <a href="https://github.com/hyuseCS" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 align-middle text-binary-green hover:underline">github.com/hyuseCS</a></div>';
       }
     }
 
@@ -340,7 +340,7 @@ try {
       const renderMatrix = (targetYear) => {
         let days = matrixData.contributions.filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c.date) && c.date.startsWith(targetYear));
         if (days.length === 0) {
-          container.innerHTML = '<div class="text-caution-yellow text-xs font-mono">// No history logged for this year.</div>';
+          container.innerHTML = '<div class="text-text-dim text-xs">// no contributions logged for this year.</div>';
           return;
         }
         
@@ -436,7 +436,8 @@ try {
       });
       
     } catch (e) {
-      document.getElementById('matrix-container').innerHTML = '<div class="text-error text-xs font-mono flex items-center gap-2"><span>✕</span> // Matrix datalink severed (Global Network Integrity Failure)</div>';
+      ['role', 'aria-label'].forEach((a) => document.getElementById('matrix-scroll')?.removeAttribute(a));
+      document.getElementById('matrix-container').innerHTML = '<div class="text-text-dim text-xs">// contribution graph unavailable right now. The full graph is on <a href="https://github.com/hyuseCS" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 align-middle text-binary-green hover:underline">github.com/hyuseCS</a></div>';
     }
   });
 </script>
