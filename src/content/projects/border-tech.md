@@ -2,7 +2,7 @@
 title: Border-Tech
 date: "June 2026 - Present"
 tags: [Rust, Kotlin, Slint]
-order: 2
+order: 7
 repoUrl: https://github.com/hyusecs/Border-Tech.git
 ---
 

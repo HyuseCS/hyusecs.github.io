@@ -2,7 +2,7 @@
 title: Library Management & QR Scanner
 date: "May 2025"
 tags: [Java, PostgreSQL]
-order: 3
+order: 8
 repoUrl: https://github.com/Aguynamedkent7/Library_Management_System
 ---
 

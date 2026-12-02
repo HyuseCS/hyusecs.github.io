@@ -2,7 +2,7 @@
 title: Radius by Parafiber Captive Portal System
 date: "June 2026 - Present"
 tags: [TypeScript, Bun, SvelteKit, TailwindCSS 4, PostgreSQL, Drizzle ORM, Sentry, Playwright]
-order: 0
+order: 1
 repoUrl: https://github.com/HyuseCS/Veent_WifiPortal.git
 ---
 

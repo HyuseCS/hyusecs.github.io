@@ -74,85 +74,121 @@ describe('site output (FR-001, FR-002, FR-003, FR-006, FR-007, FR-008, SC-001, S
     html = fs.readFileSync(path.join(dir, 'dist', 'index.html'), 'utf8');
   }, 180000);
 
-  test('FR-006, FR-007: projects in order, each with date, tags, buttons and description; no card has stagger-1', async () => {
+  test('FR-006, FR-007, FR-012: projects in order, each with date, tags, buttons and description; no card has stagger-1', async () => {
     const cards = await groups(html, '#projects article', {
       title: '#projects article h3',
       date: '#projects article header > p',
       tags: '#projects article ul > li',
       links: '#projects article a',
+      note: '#projects article div.gap-3 > p',
       desc: '#projects article .project-desc p',
     });
     expect(cards.some((c) => c.cls.split(/\s+/).includes('stagger-1'))).toBe(false);
-    expect(cards.map((c) => c.fields)).toEqual([
-      {
-        title: ['Parasat Website'],
-        date: ['August 2026 - Present'],
-        tags: ['Astro', 'TailwindCSS', 'NestJS', 'Postgresql'],
-        links: ['[ Live Site ]'],
-        desc: ['Maintenance and Development for Promotional Website for Parasat'],
-      },
+    expect(cards.map((c) => ({ title: c.fields.title, date: c.fields.date, tags: c.fields.tags, links: c.fields.links, note: c.fields.note }))).toEqual([
       {
         title: ['Radius by Parafiber Captive Portal System'],
         date: ['June 2026 - Present'],
         tags: ['TypeScript', 'Bun', 'SvelteKit', 'TailwindCSS 4', 'PostgreSQL', 'Drizzle ORM', 'Sentry', 'Playwright'],
         links: ['[ Source Code ]'],
-        desc: [
-          'I engineered full-stack features for the Veent WiFi Portal, a monetized network administration platform, within a SvelteKit, PostgreSQL, and Bun-workspace monorepo. My core deliverables included an event-driven admin dashboard powered by Postgres LISTEN/NOTIFY, interactive Leaflet coverage maps, and strict infrastructure hardening via mandatory TOTP and atomic rate-limiting. To ensure robust reliability, I integrated per-AP hardware visibility using DHCP Option 82 and deployed comprehensive, PII-compliant Sentry observability.',
-        ],
+        note: [],
+      },
+      {
+        title: ['HRIS: HR and Payroll for Three Companies'],
+        date: ['2026'],
+        tags: ['SvelteKit', 'Prisma', 'PostgreSQL'],
+        links: [],
+        note: ['// private: no public link'],
+      },
+      {
+        title: ['Parasat: Cable TV and Internet Provider Platform'],
+        date: ['August 2026 - Present'],
+        tags: ['Astro', 'TailwindCSS', 'NestJS', 'PostgreSQL', 'Docker'],
+        links: ['[ Live Site ]'],
+        note: [],
+      },
+      {
+        title: ['JRJC Car Rental Admin'],
+        date: ['Sep 2025'],
+        tags: ['Next.js', 'React', 'Supabase'],
+        links: ['[ Source Code ]', '[ Live Site ]'],
+        note: [],
       },
       {
         title: ['Deezcord'],
         date: ['May 2026'],
-        tags: ['React', 'Node.js', 'Express', 'Socket.io', 'Tailwind CSS', 'Supabase'],
+        tags: ['React', 'Node.js', 'Express', 'Socket.io'],
         links: ['[ Source Code ]', '[ Live Site ]'],
-        desc: ['A real-time chat application with Full-duplex Websocket communication.'],
+        note: [],
       },
       {
         title: ['Jojo Mobile System'],
         date: ['July 2026 - Present'],
         tags: ['React 19', 'React Native', 'Expo', 'Node.js', 'Express', 'PostgreSQL', 'Drizzle ORM', 'Tailwind CSS'],
         links: ['[ Source Code ]'],
-        desc: [
-          'As a core Full-Stack Engineer for the Jojo platform, I drove the development of a TanStack Start admin dashboard. Using a strict, spec-driven approach, I architected critical business systems, including a seamless mobile checkout flow, dynamic deal scheduling, and comprehensive staff identity management. Furthermore, I managed PostgreSQL schema migrations and hardened Node.js backend transaction logic to enforce strict Role-Based Access Control and reward exclusivity.',
-        ],
+        note: [],
       },
       {
         title: ['Border-Tech'],
         date: ['June 2026 - Present'],
         tags: ['Rust', 'Kotlin', 'Slint'],
         links: ['[ Source Code ]'],
-        desc: [
-          "A phone to PC media ecosystem, where the phone will be used as an input point for media such as microphone, and soon video. Lampyris is the PC Hub; Sonus is the mobile app's gateway for microphone audio capture",
-        ],
-      },
-      {
-        title: ['JRJC Car Rental Booking'],
-        date: ['Sep 2025'],
-        tags: ['NextJS', 'Supabase', 'Vercel'],
-        links: ['[ Source Code ]', '[ Live Site ]'],
-        desc: [
-          "Full-stack Developer (Remote). Developed the booking system's management panel, Live Dashboard, Car Management module, and the Website's Content Management System.",
-        ],
+        note: [],
       },
       {
         title: ['Library Management & QR Scanner'],
         date: ['May 2025'],
         tags: ['Java', 'PostgreSQL'],
         links: ['[ Source Code ]'],
-        desc: [
-          'Full-stack Developer. Developed the webcam QR scanning and recognition software natively using JavaFX and successfully integrated it into a local PostgreSQL database for efficient student record fetching.',
-        ],
+        note: [],
       },
       {
         title: ['Happsay'],
         date: ['Jan 2025'],
         tags: ['React', 'Django REST'],
         links: ['[ Source Code ]', '[ Live Site ]'],
-        desc: [
-          'Frontend Developer & QA (Remote). Contributed to assessing quality and fixing last-minute UI/UX bugs in the frontend found through rigorous quality assurance testing.',
-        ],
+        note: [],
       },
     ]);
+    const desc = Object.fromEntries(cards.map((c) => [c.fields.title[0], c.fields.desc.join(' ')]));
+    expect(desc['Radius by Parafiber Captive Portal System']).toBe(
+      'I engineered full-stack features for the Veent WiFi Portal, a monetized network administration platform, within a SvelteKit, PostgreSQL, and Bun-workspace monorepo. My core deliverables included an event-driven admin dashboard powered by Postgres LISTEN/NOTIFY, interactive Leaflet coverage maps, and strict infrastructure hardening via mandatory TOTP and atomic rate-limiting. To ensure robust reliability, I integrated per-AP hardware visibility using DHCP Option 82 and deployed comprehensive, PII-compliant Sentry observability.',
+    );
+    expect(desc['HRIS: HR and Payroll for Three Companies']).toContain(
+      'Internal HR and payroll system for three companies, run from one app and one database.',
+    );
+    expect(desc['HRIS: HR and Payroll for Three Companies']).toContain('Internal tool: no public link and no screenshots.');
+    expect(desc['Parasat: Cable TV and Internet Provider Platform']).toContain(
+      'Live platform for a regional cable TV and internet provider. Customers make real online payments.',
+    );
+    expect(desc['Parasat: Cable TV and Internet Provider Platform']).toContain(
+      'Referral codes import from CSV. The parser and validator are pure functions with unit tests, and the import shows every bad row before anything is saved.',
+    );
+    expect(desc['JRJC Car Rental Admin']).toContain(
+      'Admin system for a car rental business: a live dashboard, booking management, car management and the content for the public website.',
+    );
+    expect(desc['JRJC Car Rental Admin']).toContain('The backend is down right now because of free-tier hosting limits.');
+    expect(desc['Deezcord']).toContain(
+      'Real-time chat app. Messages move over full-duplex WebSockets, sorted into rooms and channels, with live user presence.',
+    );
+    expect(desc['Jojo Mobile System']).toBe(
+      'As a core Full-Stack Engineer for the Jojo platform, I drove the development of a TanStack Start admin dashboard. Using a strict, spec-driven approach, I architected critical business systems, including a seamless mobile checkout flow, dynamic deal scheduling, and comprehensive staff identity management. Furthermore, I managed PostgreSQL schema migrations and hardened Node.js backend transaction logic to enforce strict Role-Based Access Control and reward exclusivity.',
+    );
+    expect(desc['Border-Tech']).toBe(
+      "A phone to PC media ecosystem, where the phone will be used as an input point for media such as microphone, and soon video. Lampyris is the PC Hub; Sonus is the mobile app's gateway for microphone audio capture",
+    );
+    expect(desc['Library Management & QR Scanner']).toBe(
+      'Full-stack Developer. Developed the webcam QR scanning and recognition software natively using JavaFX and successfully integrated it into a local PostgreSQL database for efficient student record fetching.',
+    );
+    expect(desc['Happsay']).toBe(
+      'Frontend Developer & QA (Remote). Contributed to assessing quality and fixing last-minute UI/UX bugs in the frontend found through rigorous quality assurance testing.',
+    );
+    const hrefs = [];
+    for (const e of await scan(html, { start: '#projects article', link: '#projects article a' })) {
+      if (e.name === 'start') hrefs.push([]);
+      else hrefs.at(-1).push(e.href);
+    }
+    expect(hrefs[2]).toEqual(['https://parasat.tv']);
+    expect(hrefs[3]).toEqual(['https://github.com/seodowa/JRJC', 'https://jrjc.vercel.app']);
   });
 
   test('FR-002, FR-006: experience newest first, each entry with title, subtitle and 2 bullets; 5 ENTRIES', async () => {
@@ -238,44 +274,45 @@ describe('site output (FR-001, FR-002, FR-003, FR-006, FR-007, FR-008, SC-001, S
       {
         count: ['[ 10 LOADED ]'],
         items: [
-          ['C++', 'familiar'],
-          ['Java', 'primary'],
-          ['Python', 'primary'],
+          ['TypeScript', 'primary'],
           ['CSS', 'primary'],
           ['HTML', 'primary'],
+          ['Java', 'primary'],
+          ['Python', 'primary'],
+          ['Svelte', 'primary'],
+          ['C++', 'familiar'],
           ['JavaScript', 'familiar'],
           ['Kotlin', 'familiar'],
           ['PHP', 'familiar'],
-          ['Svelte', 'primary'],
-          ['TypeScript', 'primary'],
         ],
       },
       {
         count: ['[ 7 LOADED ]'],
         items: [
-          ['Astro', 'familiar'],
+          ['SvelteKit', 'primary'],
+          ['Astro', 'primary'],
           ['Express.js', 'primary'],
           ['NextJS', 'primary'],
           ['React', 'primary'],
-          ['Sveltekit', 'primary'],
           ['TailwindCSS', 'primary'],
           ['VueJS', 'familiar'],
         ],
       },
       {
-        count: ['[ 11 LOADED ]'],
+        count: ['[ 12 LOADED ]'],
         items: [
+          ['PostgreSQL', 'primary'],
+          ['Docker', 'primary'],
           ['Cloudflare', 'primary'],
           ['Drizzle ORM', 'primary'],
           ['Firebase', 'primary'],
           ['Git', 'primary'],
           ['Linux [ OS ]', 'primary'],
           ['Linux [ Server: "Debian" ]', 'primary'],
-          ['MySQL', 'familiar'],
           ['Node.js', 'primary'],
-          ['Postgresql', 'primary'],
-          ['Sentry', 'familiar'],
           ['Supabase', 'primary'],
+          ['MySQL', 'familiar'],
+          ['Sentry', 'familiar'],
         ],
       },
     ]);
@@ -283,12 +320,12 @@ describe('site output (FR-001, FR-002, FR-003, FR-006, FR-007, FR-008, SC-001, S
 
   test('FR-008: hero icons come from the primary skills in file order', async () => {
     const icons = (await scan(html, { img: '#hero img' })).map((e) => e.src.match(/simpleicons\.org\/([^/]+)\//)?.[1]);
-    expect(icons).toEqual(['python', 'svelte', 'typescript', 'nextdotjs', 'react', 'cloudflare', 'postgresql', 'supabase']);
+    expect(icons).toEqual(['typescript', 'python', 'svelte', 'astro', 'nextdotjs', 'react', 'postgresql', 'docker', 'cloudflare', 'supabase']);
   });
 
   test('FR-003: contact shows the mailto link, phone and location from the site settings', async () => {
     const mail = await scan(html, { mail: '#contact a[href^="mailto:"]' });
-    expect(mail.map((e) => e.href)).toEqual(['mailto:christianjohn.legaspi@1.ustp.edu.ph']);
+    expect(mail.map((e) => e.href)).toEqual(['mailto:cjlegaspi60@gmail.com']);
     const values = await texts(html, '#contact dd');
     expect(values).toContain('+63 968 301 3514');
     expect(values).toContain('Cagayan de Oro City, Philippines');
@@ -307,11 +344,11 @@ describe('site output (FR-001, FR-002, FR-003, FR-006, FR-007, FR-008, SC-001, S
     ]);
   });
 
-  test('FR-003: telemetry shows the status, the message and a yellow dot', async () => {
+  test('FR-003, FR-012: telemetry shows the status, the message and a green dot', async () => {
     const spans = await texts(html, '#activity span');
     expect(spans).toContain('Status: Online');
-    expect(spans).toContain('Employed (Probationary)');
+    expect(spans).toContain('Available for part-time freelance work');
     const dots = await scan(html, { dot: '#activity span.rounded-full' });
-    expect(dots.map((e) => e.cls.split(/\s+/).includes('bg-caution-yellow'))).toEqual([true, true]);
+    expect(dots.map((e) => e.cls.split(/\s+/).includes('bg-binary-green'))).toEqual([true, true]);
   });
 });

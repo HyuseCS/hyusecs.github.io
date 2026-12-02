@@ -1,11 +1,11 @@
 site:
-  email: christianjohn.legaspi@1.ustp.edu.ph
+  email: cjlegaspi60@gmail.com
   phone: "+63 968 301 3514"
   location: Cagayan de Oro City, Philippines
   resumeUrl: /LEGASPI_RESUME.pdf
-  statusMessage: Employed (Probationary)
+  statusMessage: Available for part-time freelance work
   statusState: Online
-  statusColor: yellow
+  statusColor: green
   ongoingProjectTitle: Jojo Mobile
   ongoingProjectStatus: ALPHA_BUILD
   ongoingProjectDesc: Developing an Administration Module for Jojo Potato Mobile App

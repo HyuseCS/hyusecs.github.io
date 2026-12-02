@@ -2,7 +2,7 @@
 title: Jojo Mobile System
 date: "July 2026 - Present"
 tags: [React 19, React Native, Expo, Node.js, Express, PostgreSQL, Drizzle ORM, Tailwind CSS]
-order: 1
+order: 6
 repoUrl: https://github.com/potakaaa/jojo-mobile.git
 ---
 
