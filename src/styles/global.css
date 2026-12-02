@@ -64,14 +64,6 @@
     }
   }
 
-  html.no-snap,
-  html.no-snap body,
-  html.no-snap section {
-    scroll-snap-type: none !important;
-    scroll-snap-align: none !important;
-    scroll-snap-stop: normal !important;
-  }
-
   body {
     @apply antialiased;
     background-image: radial-gradient(circle at 50% 50%, var(--color-layer-2) 0%, var(--color-obsidian) 100%);

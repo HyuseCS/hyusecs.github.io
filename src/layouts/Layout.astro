@@ -13,13 +13,12 @@ const {
 	description = "Christian John Legaspi, full stack developer. Ships production systems with SvelteKit, Astro, TypeScript, PostgreSQL and Docker: multi-tenant HR and payroll, and a live ISP platform with online payments."
 } = Astro.props;
 
-const isAdmin = Astro.url.pathname.startsWith('/admin');
 const siteUrl = "https://hyusecs.github.io/";
 const ogImage = `${siteUrl}og-image.png`;
 ---
 
 <!doctype html>
-<html lang="en" class={`scroll-smooth overflow-x-clip ${isAdmin ? 'no-snap' : ''}`}>
+<html lang="en" class="scroll-smooth overflow-x-clip">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
