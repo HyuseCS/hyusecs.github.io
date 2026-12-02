@@ -6,7 +6,7 @@
 
 The site is a static Astro build served by GitHub Pages at `https://hyusecs.github.io`.
 
-- Every page MUST build to static files with `npm run build`. No server runtime.
+- Every page MUST build to static files with `bun run build`. No server runtime.
 - Live data (GitHub telemetry, CMS content) MUST load from the client or at build time.
 - Asset paths MUST work under `base: '/'` and the `assets` build folder set in
   `astro.config.mjs`.
@@ -46,7 +46,8 @@ Rationale: the audience includes recruiters on any device and engineers who noti
 
 ## Technology Stack
 
-- Astro 6, Tailwind CSS 4 (Vite plugin), TypeScript, Firebase 12.
+- Astro 7, Tailwind CSS 4 (Vite plugin), TypeScript, Firebase 12.
+- Bun installs packages and runs scripts. `bun.lock` is the only lockfile.
 - Node `>=22.12.0`, as `package.json` `engines` says.
 - Deploy: `.github/workflows/deploy.yml` on push to `main`.
 
@@ -54,7 +55,7 @@ Rationale: the audience includes recruiters on any device and engineers who noti
 
 - Work on a feature branch. Merge to `main` by pull request. A push to `main` deploys the live
   site.
-- Proof of done: `npx astro check` and `npm run build` both pass with no errors. UI changes also
+- Proof of done: `bunx astro check` and `bun run build` both pass with no errors. UI changes also
   get a manual check in the browser.
 - Commit each finished and verified unit of work. Stage exact paths, never `git add -A`.
 - Push only when the user says push. No AI attribution in commits or pull requests.
@@ -67,4 +68,4 @@ Rationale: the audience includes recruiters on any device and engineers who noti
   PATCH for wording.
 - Every review (st-review, pull request) checks the change against these principles.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 1.0.1 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
