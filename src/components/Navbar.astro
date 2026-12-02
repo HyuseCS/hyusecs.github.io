@@ -27,8 +27,7 @@ if (monthsOld < 0) monthsOld = 11;
 const monthsOldStr = monthsOld.toString().padStart(2, '0');
 const dynamicVersion = `v${age}.${monthsOldStr}`;
 
-const links = ['projects', 'about', 'skills', 'activity', 'contact'];
-const resumeName = resumeUrl.split('/').pop();
+const links = [['projects', 'projects'], ['about', 'experience'], ['skills', 'stack'], ['activity', 'activity'], ['contact', 'contact']];
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 h-16 bg-obsidian/80 backdrop-blur-md border-b border-system-border" aria-label="Primary">
@@ -45,15 +44,15 @@ const resumeName = resumeUrl.split('/').pop();
 
     <div class="hidden lg:flex items-center gap-6">
       <div class="flex items-center gap-1">
-        {links.map((id) => (
-          <a href={`#${id}`} class="inline-flex items-center min-h-11 px-3 text-text-muted hover:text-text-primary aria-[current=location]:text-binary-green text-sm transition-colors">./{id}</a>
+        {links.map(([id, label]) => (
+          <a href={`#${id}`} class="inline-flex items-center min-h-11 px-3 text-text-muted hover:text-text-primary aria-[current=location]:text-binary-green text-sm transition-colors">./{label}</a>
         ))}
       </div>
 
       <div class="h-8 w-px bg-system-border" aria-hidden="true"></div>
 
       <a href={resumeUrl} target="_blank" rel="noopener" class="inline-flex items-center min-h-11 text-caution-yellow hover:text-text-primary text-sm transition-colors">
-        {resumeName}
+        resume.pdf
       </a>
     </div>
 
@@ -75,14 +74,14 @@ const resumeName = resumeUrl.split('/').pop();
     </button>
   </div>
   <div class="flex-grow overflow-y-auto flex flex-col justify-center gap-2 px-6 py-8">
-    {links.map((id) => (
-      <a href={`#${id}`} class="mobile-link flex items-center min-h-12 text-text-primary hover:text-binary-green aria-[current=location]:text-binary-green text-2xl font-bold tracking-tight transition-colors">./{id}</a>
+    {links.map(([id, label]) => (
+      <a href={`#${id}`} class="mobile-link flex items-center min-h-12 text-text-primary hover:text-binary-green aria-[current=location]:text-binary-green text-2xl font-bold tracking-tight transition-colors">./{label}</a>
     ))}
 
     <div class="w-full h-px bg-system-border my-4" aria-hidden="true"></div>
 
     <a href={resumeUrl} target="_blank" rel="noopener" class="mobile-link flex items-center min-h-12 text-caution-yellow text-lg break-all">
-      {resumeName}
+      resume.pdf
     </a>
   </div>
   <div class="shrink-0 px-6 py-4 border-t border-system-border bg-layer-1 text-xs text-text-dim flex justify-end">

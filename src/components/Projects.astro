@@ -35,36 +35,24 @@ try {
 <section id="projects" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
   <div class="px-5 md:px-8 py-16 md:py-24 flex-grow flex flex-col justify-center items-center">
     <div class="max-w-6xl w-full">
-      <div class="mb-8 md:mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 animate-on-scroll">
-        <div class="space-y-4 min-w-0">
-          <p class="flex gap-2 text-sm sm:text-base">
-            <span class="font-bold text-binary-green" aria-hidden="true">❯</span>
-            <span class="text-text-muted break-all">ls -la /opt/deployed_projects</span>
-          </p>
-          <h2 class="text-text-primary text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tighter leading-none">Projects</h2>
-        </div>
-
-        <div id="projects-controls" class="flex items-center gap-3" hidden>
-          <button id="prev-projects" type="button" class="inline-flex items-center justify-center w-12 h-12 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer" aria-label="Previous projects" aria-controls="projects-track" disabled>
-            <span aria-hidden="true">❮</span>
-          </button>
-          <p id="projects-status" class="min-w-16 text-center text-sm text-text-dim" aria-live="polite"></p>
-          <button id="next-projects" type="button" class="inline-flex items-center justify-center w-12 h-12 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer" aria-label="Next projects" aria-controls="projects-track">
-            <span aria-hidden="true">❯</span>
-          </button>
-        </div>
+      <div class="mb-8 md:mb-10 space-y-4 animate-on-scroll">
+        <p class="flex gap-2 text-sm sm:text-base">
+          <span class="font-bold text-binary-green" aria-hidden="true">❯</span>
+          <span class="text-text-muted break-all">ls -la /opt/deployed_projects</span>
+        </p>
+        <h2 class="text-text-primary text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tighter leading-none">Projects</h2>
       </div>
 
       {projects.length === 0 ? (
         <div class="text-center py-20 px-4 border border-dashed border-system-border bg-layer-1">
-          <p class="text-text-dim text-sm uppercase">
-            [ ERROR: NO_DEPLOYED_PROJECTS_FOUND ]
+          <p class="text-text-dim text-sm">
+            // no projects to show yet. Current work is on <a href="https://github.com/hyuseCS" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 text-binary-green hover:underline">github.com/hyuseCS</a>
           </p>
         </div>
       ) : (
         <div
           id="projects-track"
-          class="relative flex items-start gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-5 px-5 scroll-px-5 md:grid md:grid-cols-2 md:gap-6 lg:gap-10 md:overflow-visible md:mx-0 md:px-0 md:snap-none focus-visible:outline-offset-[-2px]"
+          class="relative flex gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-5 px-5 scroll-px-5 md:grid md:grid-cols-2 md:gap-6 lg:gap-10 md:overflow-visible md:mx-0 md:px-0 md:snap-none focus-visible:outline-offset-[-2px]"
           tabindex="0"
           role="region"
           aria-label="Projects"
@@ -79,16 +67,41 @@ try {
               liveUrl={p.liveUrl}
               hasLiveUrl={p.hasLiveUrl}
               staggerClass={p.staggerClass}
-              className="w-[85%] only:w-full shrink-0 snap-start md:w-auto md:snap-align-none"
+              className="h-[32rem] lg:h-[31rem] w-[85%] only:w-full shrink-0 snap-start md:w-auto md:snap-align-none"
             />
           ))}
         </div>
       )}
+
+      <div id="projects-controls" class="mt-6 flex items-center justify-center gap-3" hidden>
+        <button id="prev-projects" type="button" class="inline-flex items-center justify-center w-12 h-12 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer" aria-label="Previous projects" aria-controls="projects-track" disabled>
+          <span aria-hidden="true">❮</span>
+        </button>
+        <p id="projects-status" class="min-w-16 text-center text-sm text-text-dim" aria-live="polite"></p>
+        <button id="next-projects" type="button" class="inline-flex items-center justify-center w-12 h-12 border border-system-border text-text-muted hover:text-binary-green hover:border-binary-green disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer" aria-label="Next projects" aria-controls="projects-track">
+          <span aria-hidden="true">❯</span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
+  const descs = document.querySelectorAll<HTMLElement>('.project-desc');
+  const measure = () => descs.forEach((el) => {
+    const scrolls = el.scrollHeight > el.clientHeight + 1;
+    if (scrolls) {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', el.dataset.label || '');
+    } else ['tabindex', 'role', 'aria-label'].forEach((a) => el.removeAttribute(a));
+    el.parentElement?.toggleAttribute('data-overflow', scrolls && el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+  });
+  descs.forEach((el) => el.addEventListener('scroll', measure, { passive: true }));
+  measure();
+  document.fonts?.ready.then(measure);
+  window.addEventListener('resize', measure);
+
   const track = document.getElementById('projects-track');
   const controls = document.getElementById('projects-controls');
   const prevBtn = document.getElementById('prev-projects') as HTMLButtonElement | null;
