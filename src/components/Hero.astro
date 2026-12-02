@@ -106,24 +106,9 @@ try {
             ./view_projects.sh
           </a>
 
-          <div class="relative group">
-            <a href={resumeUrl} target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-6 border border-system-border text-text-muted text-sm font-bold hover:border-binary-green hover:text-binary-green transition-colors">
-              open resume.pdf
-            </a>
-
-            <div class="hidden lg:block absolute bottom-full left-0 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-[opacity,visibility] duration-300 group-hover:delay-0 delay-150 z-50 pointer-events-none group-hover:pointer-events-auto" aria-hidden="true">
-              <div class="absolute top-full h-8 w-full"></div>
-
-              <div class="border border-system-border bg-layer-1 p-2 space-y-2 mb-6">
-                <div class="p-2 border-b border-system-border bg-layer-2">
-                  <span class="text-text-dim text-xs">previewing: {resumeUrl.split('/').pop()}</span>
-                </div>
-                <div class="bg-layer-2 border border-system-border aspect-[3/4] relative overflow-hidden">
-                  <iframe src={`${resumeUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} class="w-full h-full border-none bg-layer-2" title="Resume preview" loading="lazy" tabindex="-1"></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
+          <a href={resumeUrl} target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-12 px-6 border border-system-border text-text-muted text-sm font-bold hover:border-binary-green hover:text-binary-green transition-colors">
+            open resume.pdf
+          </a>
         </div>
       </div>
 

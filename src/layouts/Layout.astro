@@ -14,7 +14,8 @@ const {
 } = Astro.props;
 
 const isAdmin = Astro.url.pathname.startsWith('/admin');
-const siteUrl = "https://hyusecs.github.io";
+const siteUrl = "https://hyusecs.github.io/";
+const ogImage = `${siteUrl}og-image.png`;
 ---
 
 <!doctype html>
@@ -43,11 +44,16 @@ const siteUrl = "https://hyusecs.github.io";
 		<meta property="og:url" content={siteUrl} />
 		<meta property="og:site_name" content="CJ Portfolio" />
 		<meta property="og:locale" content="en_US" />
-		
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Christian John Legaspi, full stack developer: SvelteKit, Astro, TypeScript, PostgreSQL, Docker" />
+
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 		
 		<!-- Font: JetBrains Mono with font-display swap for performance -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,21 +101,15 @@ const siteUrl = "https://hyusecs.github.io";
 
 				// 2. Active nav link highlighting
 				const sections = document.querySelectorAll('section[id]');
-				const navLinks = document.querySelectorAll('nav a[href^="#"]');
+				const navLinks = document.querySelectorAll('nav a[href^="#"], #mobile-drawer a[href^="#"]');
 
 				const navObserver = new IntersectionObserver((entries) => {
 					entries.forEach(entry => {
 						if (entry.isIntersecting) {
 							const id = entry.target.getAttribute('id');
 							navLinks.forEach(link => {
-								const href = link.getAttribute('href');
-								if (href === `#${id}`) {
-									link.classList.add('text-binary-green');
-									link.classList.remove('text-text-dim');
-								} else {
-									link.classList.remove('text-binary-green');
-									link.classList.add('text-text-dim');
-								}
+								if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+								else link.removeAttribute('aria-current');
 							});
 						}
 					});

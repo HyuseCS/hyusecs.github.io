@@ -30,12 +30,6 @@ try {
   console.error("Error fetching projects from Firestore:", error);
   projects = [];
 }
-
-// Chunk projects into pages of 4
-const chunkedProjects: DocumentData[][] = [];
-for (let i = 0; i < projects.length; i += 4) {
-  chunkedProjects.push(projects.slice(i, i + 4));
-}
 ---
 
 <section id="projects" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
@@ -70,27 +64,23 @@ for (let i = 0; i < projects.length; i += 4) {
       ) : (
         <div
           id="projects-track"
-          class="relative flex items-start gap-4 md:gap-0 overflow-x-auto overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-5 px-5 scroll-px-5 md:mx-0 md:px-0 md:scroll-px-0 focus-visible:outline-offset-[-2px]"
+          class="relative flex items-start gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-5 px-5 scroll-px-5 md:grid md:grid-cols-2 md:gap-6 lg:gap-10 md:overflow-visible md:mx-0 md:px-0 md:snap-none focus-visible:outline-offset-[-2px]"
           tabindex="0"
           role="region"
-          aria-label="Projects, scroll sideways for more"
+          aria-label="Projects"
         >
-          {chunkedProjects.map((chunk) => (
-            <div class="contents md:grid md:grid-cols-2 md:gap-6 lg:gap-10 md:w-full md:shrink-0 md:snap-start md:p-1">
-              {chunk.map((p) => (
-                <ProjectCard
-                  title={p.title}
-                  date={p.date}
-                  description={p.description}
-                  tags={p.tags}
-                  repoUrl={p.repoUrl}
-                  liveUrl={p.liveUrl}
-                  hasLiveUrl={p.hasLiveUrl}
-                  staggerClass={p.staggerClass}
-                  className="w-[85%] only:w-full shrink-0 snap-start md:w-auto md:shrink md:snap-align-none"
-                />
-              ))}
-            </div>
+          {projects.map((p) => (
+            <ProjectCard
+              title={p.title}
+              date={p.date}
+              description={p.description}
+              tags={p.tags}
+              repoUrl={p.repoUrl}
+              liveUrl={p.liveUrl}
+              hasLiveUrl={p.hasLiveUrl}
+              staggerClass={p.staggerClass}
+              className="w-[85%] only:w-full shrink-0 snap-start md:w-auto md:snap-align-none"
+            />
           ))}
         </div>
       )}
@@ -106,9 +96,7 @@ for (let i = 0; i < projects.length; i += 4) {
   const status = document.getElementById('projects-status');
 
   if (track && controls && prevBtn && nextBtn && status) {
-    const stops = () => Array.from(track.children).flatMap((page) =>
-      getComputedStyle(page).display === 'contents' ? Array.from(page.children) : [page]
-    ) as HTMLElement[];
+    const stops = () => Array.from(track.children) as HTMLElement[];
 
     const current = (list: HTMLElement[]) => {
       const max = track.scrollWidth - track.clientWidth;
@@ -121,6 +109,7 @@ for (let i = 0; i < projects.length; i += 4) {
       const list = stops();
       const max = track.scrollWidth - track.clientWidth;
       controls.hidden = max <= 1 || list.length < 2;
+      track.tabIndex = controls.hidden ? -1 : 0;
       const text = `${current(list) + 1} / ${list.length}`;
       if (status.textContent !== text) status.textContent = text;
       prevBtn.disabled = track.scrollLeft <= 1;

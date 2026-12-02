@@ -32,7 +32,7 @@ const showRepo = isLink(repoUrl);
 const showLive = hasLiveUrl && isLink(liveUrl);
 ---
 
-<article class={`group flex flex-col border border-system-border bg-layer-1 hover:border-binary-green transition-colors animate-on-scroll ${staggerClass} ${className}`}>
+<article class={`flex flex-col border border-system-border bg-layer-1 animate-on-scroll ${staggerClass} ${className}`}>
   {thumbnail && (
     <div class="w-full h-36 sm:h-44 overflow-hidden border-b border-system-border">
       <img
@@ -45,9 +45,9 @@ const showLive = hasLiveUrl && isLink(liveUrl);
   )}
 
   <div class="p-5 sm:p-6 flex flex-col flex-grow gap-4">
-    <header class="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start sm:gap-4">
-      <h3 class="text-lg sm:text-xl font-bold text-text-primary group-hover:text-binary-green transition-colors min-w-0 [overflow-wrap:break-word]">{name}</h3>
-      {date && <p class="text-text-dim text-xs sm:mt-1.5 sm:shrink-0 sm:max-w-[45%] sm:text-right">{date}</p>}
+    <header class="flex flex-col gap-1 lg:flex-row lg:justify-between lg:items-start lg:gap-4">
+      <h3 class="text-lg sm:text-xl font-bold text-text-primary min-w-0 [overflow-wrap:break-word]">{name}</h3>
+      {date && <p class="text-text-dim text-xs lg:mt-1.5 lg:shrink-0 lg:max-w-[45%] lg:text-right">{date}</p>}
     </header>
 
     {description && (

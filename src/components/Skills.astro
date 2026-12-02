@@ -26,16 +26,6 @@ try {
   console.error("Error fetching skills from Firestore:", error);
 }
 
-function getStatusString(category: string) {
-  const statuses = {
-    languages: ['CORE_ACTIVE', 'STABLE_VERSION', 'READY'],
-    frameworks: ['STABLE_BUILD', 'RUNTIME_OK', 'ACTIVE'],
-    tools: ['CONNECTION_SECURE', 'IO_STABLE', 'READY']
-  };
-  const list = statuses[category as keyof typeof statuses] || ['ACTIVE'];
-  return list[Math.floor(Math.random() * list.length)];
-}
-
 const groups = [
   { key: 'languages', title: 'Languages_Core', stagger: 'stagger-1' },
   { key: 'frameworks', title: 'Framework_Runtime', stagger: 'stagger-2' },
@@ -64,7 +54,7 @@ const groups = [
                 <h3 class="flex items-center gap-2 text-caution-yellow text-sm font-bold uppercase tracking-[0.1em]">
                   <span class="text-binary-green" aria-hidden="true">//</span>{group.title}
                 </h3>
-                <span class="text-xs text-text-dim group-hover/header:text-binary-green transition-colors">[ {getStatusString(group.key)} ]</span>
+                <span class="text-xs text-text-dim group-hover/header:text-binary-green transition-colors">[ {group.skills.length} LOADED ]</span>
               </div>
               <ul class="grid grid-cols-1 gap-3">
                 {group.skills.map((skill) => (

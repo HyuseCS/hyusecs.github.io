@@ -126,14 +126,9 @@ const bullets = (text?: string) => (text || '').split('\n').map((b) => b.replace
                 <p class="text-caution-yellow font-bold text-xs mb-1">// ongoing project</p>
                 <p class="text-text-primary text-base leading-tight [overflow-wrap:break-word]">{ongoingProject.title}</p>
               </div>
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-3 text-xs text-text-dim">
-                  <span>STATUS</span>
-                  <span class="text-binary-green">{ongoingProject.status}</span>
-                </div>
-                <div class="h-1 w-full bg-layer-2 border border-system-border overflow-hidden" aria-hidden="true">
-                  <div class="h-full bg-binary-green w-3/4 animate-pulse"></div>
-                </div>
+              <div class="flex items-center justify-between gap-3 text-xs text-text-dim">
+                <span>STATUS</span>
+                <span class="text-binary-green">{ongoingProject.status}</span>
               </div>
               {ongoingProject.desc && (
                 <p class="text-text-dim text-sm leading-relaxed whitespace-pre-wrap">

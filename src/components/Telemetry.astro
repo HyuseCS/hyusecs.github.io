@@ -213,7 +213,7 @@ try {
             <div class="flex justify-between items-center gap-3 w-full mb-4 pb-4 border-b border-system-border">
               <h3 class="text-text-dim text-sm font-bold">// contributions matrix</h3>
               <select id="year-filter" class="min-h-11 bg-layer-2 text-text-muted hover:text-binary-green border border-text-dim hover:border-binary-green focus:border-binary-green text-sm px-3 rounded-sm cursor-pointer transition-colors" aria-label="Filter contributions by year">
-                <option value="2024">Loading…</option>
+                <option value="">…</option>
               </select>
             </div>
             
@@ -276,11 +276,18 @@ try {
     const eventContainer = document.getElementById('github-activity');
     if(eventContainer) {
       try {
-        const res = await fetch('https://api.github.com/users/hyuseCS/events/public?per_page=15');
+        const res = await fetch('https://api.github.com/users/hyuseCS/events/public?per_page=30');
         if(!res.ok) throw new Error('API Error');
         const events = await res.json();
         
-        const pushes = events.filter(e => e.type === 'PushEvent').slice(0, 3);
+        const byRepo = new Map();
+        events.filter(e => e.type === 'PushEvent').forEach(e => {
+          const repo = String(e.repo?.name || '');
+          const seen = byRepo.get(repo);
+          if (seen) seen.count++;
+          else byRepo.set(repo, { repo, count: 1, latest: e.created_at });
+        });
+        const pushes = [...byRepo.values()].slice(0, 3);
         eventContainer.innerHTML = '';
         
         if(pushes.length === 0){
@@ -292,23 +299,19 @@ try {
             if (text !== undefined) n.textContent = text;
             return n;
           };
-          pushes.forEach(push => {
-            const repo = String(push.repo?.name || '');
-            const msg = (push.payload.commits && push.payload.commits.length > 0)
-                ? String(push.payload.commits[0].message || '').split('\n')[0]
-                : 'Branch updated';
-            const strTime = new Date(push.created_at).toLocaleDateString(undefined, {month:'short', day:'numeric'});
+          pushes.forEach(({ repo, count, latest }) => {
+            const strTime = new Date(latest).toLocaleDateString(undefined, {month:'short', day:'numeric'});
 
             const el = node('div', 'border border-system-border bg-layer-2 p-4 flex flex-col justify-center hover:border-binary-green transition-colors rounded-sm');
             const row = node('div', 'flex flex-wrap sm:flex-nowrap justify-between items-center w-full gap-2 sm:gap-0');
             const label = node('div', 'text-text-muted font-bold truncate pr-3 text-xs sm:text-sm');
-            const link = node('a', 'inline-flex items-center min-h-11 align-middle text-binary-green hover:underline', repo.replace('hyuseCS/', ''));
+            const link = node('a', 'inline-flex items-center min-h-11 align-middle text-binary-green hover:underline', repo.split('/').pop());
             link.setAttribute('href', `https://github.com/${encodeURI(repo)}`);
             link.setAttribute('target', '_blank');
             link.setAttribute('rel', 'noopener');
             label.append('git push ', link);
             row.append(label, node('div', 'text-xs text-text-deemphasized shrink-0 whitespace-nowrap', strTime));
-            el.append(row, node('div', 'truncate text-xs text-text-dim w-full mt-1', `"${msg}"`));
+            el.append(row, node('div', 'truncate text-xs text-text-dim w-full mt-1', `${count} recent push${count === 1 ? '' : 'es'}`));
             eventContainer.appendChild(el);
           });
         }
