@@ -6,3 +6,10 @@ summary: Build the content collections with their final validation from the star
 
 ## plan | 2026-12-02T16:19:43Z | sha256 fbfe3287e71a1cc5ef24e89461bd5d606e05fdc86c075f13583b5f73aef363bc | WAIVED
 reason: Plan changed at Inspect only by fixes of findings F1-F10: test env strips Firebase keys, rollback and token-revoke notes, stronger body checks, wording. No task added or removed, no approach change.
+
+## decisions | 2026-12-02T16:43:26Z | sha256 ebe2418bcd256f39bc4962d38d8b73a38f2a6e7b324bd17c2279f2d88011a06c | BLOCKED
+reason: Codex changed files during the review: tests/site-output.test.js
+
+## decisions | 2026-12-02T16:46:39Z | sha256 ebe2418bcd256f39bc4962d38d8b73a38f2a6e7b324bd17c2279f2d88011a06c | REVISE
+summary: 1. Fine. Running the seven independent component tasks sequentially changed only their scheduling. 2. Fine. A finished, verified story or phase satisfies the constitution’s commit rule. 3. Fine. The assertion at tests/site-output.test.js:252 matches the existing built markup and preserves FR-007. 4. Requires revision or user approval because it changes how the owner controls hero icon order. 5. Fine. README.md:21 points to a tracked contract. 6. Fine. The plan records the owner’s choice to keep the export tracked at specs/001-markdown-cms/plan.md:61. 7. Fine under the stated inspection rule. The highest finding was HIGH, below the CRITICAL rerun threshold.
+- [HIGH] src/components/Hero.astro:39, specs/001-markdown-cms/spec.md:110, specs/001-markdown-cms/contracts/content-files.md:66: Decision 4 changes FR-008. Preserve YAML file order or obtain the user’s approval for the new ordering rule before updating the contract. Evidence: FR-008 and the content contract say that moving a primary skill in skills.yaml changes its position in the hero ring. Hero.astro:39 sorts by group and byOrder, so swapping the TypeScript and Python blocks while retaining their order values leaves the ring unchanged. The test at tests/site-output.test.js:321 checks a fixed icon list where both rules agree. A fixture that swaps those blocks would distinguish the behaviors.
