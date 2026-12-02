@@ -1,0 +1,115 @@
+cpp:
+  name: C++
+  group: languages
+  level: familiar
+  order: 0
+java:
+  name: Java
+  group: languages
+  level: primary
+  order: 0
+python:
+  name: Python
+  group: languages
+  level: primary
+  order: 0
+css:
+  name: CSS
+  group: languages
+  level: primary
+html:
+  name: HTML
+  group: languages
+  level: primary
+javascript:
+  name: JavaScript
+  group: languages
+  level: familiar
+kotlin:
+  name: Kotlin
+  group: languages
+  level: familiar
+php:
+  name: PHP
+  group: languages
+  level: familiar
+svelte:
+  name: Svelte
+  group: languages
+  level: primary
+typescript:
+  name: TypeScript
+  group: languages
+  level: primary
+astro:
+  name: Astro
+  group: frameworks
+  level: familiar
+expressjs:
+  name: Express.js
+  group: frameworks
+  level: primary
+nextjs:
+  name: NextJS
+  group: frameworks
+  level: primary
+react:
+  name: React
+  group: frameworks
+  level: primary
+sveltekit:
+  name: Sveltekit
+  group: frameworks
+  level: primary
+tailwindcss:
+  name: TailwindCSS
+  group: frameworks
+  level: primary
+vuejs:
+  name: VueJS
+  group: frameworks
+  level: familiar
+cloudflare:
+  name: Cloudflare
+  group: tools
+  level: primary
+drizzle-orm:
+  name: Drizzle ORM
+  group: tools
+  level: primary
+firebase:
+  name: Firebase
+  group: tools
+  level: primary
+git:
+  name: Git
+  group: tools
+  level: primary
+linux-os:
+  name: 'Linux [ OS ]'
+  group: tools
+  level: primary
+linux-server-debian:
+  name: 'Linux [ Server: "Debian" ]'
+  group: tools
+  level: primary
+mysql:
+  name: MySQL
+  group: tools
+  level: familiar
+nodejs:
+  name: Node.js
+  group: tools
+  level: primary
+postgresql:
+  name: Postgresql
+  group: tools
+  level: primary
+sentry:
+  name: Sentry
+  group: tools
+  level: familiar
+supabase:
+  name: Supabase
+  group: tools
+  level: primary

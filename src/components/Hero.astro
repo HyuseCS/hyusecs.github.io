@@ -1,13 +1,9 @@
 ---
-import { getSystemConfig } from '../lib/firebase/config';
-import { db } from '../lib/firebase/client';
-import { collection, getDocs, query, orderBy } from 'firebase/firestore';
+import { getCollection, getEntry } from 'astro:content';
+import { byOrder } from '../lib/order';
 
-const config = await getSystemConfig();
-const resumeUrl = config.resumeUrl;
+const { resumeUrl } = (await getEntry('site', 'site'))!.data;
 
-// Fetch primary skills for the Hero Halo
-let heroTech: { icon: string; x: number; y: number; delay: string }[] = [];
 const TECH_MAP: Record<string, string> = {
   'ReactTS': 'react',
   'React': 'react',
@@ -38,30 +34,19 @@ const POSITIONS = [
   { x: -250, y: 215 }, { x: 170, y: -275 }, { x: -70, y: 275 }
 ];
 
-try {
-  if (import.meta.env.PUBLIC_FIREBASE_API_KEY) {
-    const q = query(
-      collection(db, 'skills'),
-      orderBy('order', 'asc')
-    );
-    const snapshot = await getDocs(q);
+const GROUPS = ['languages', 'frameworks', 'tools'];
+const icons = [...new Set((await getCollection('skills'))
+  .sort((a, b) => GROUPS.indexOf(a.data.group) - GROUPS.indexOf(b.data.group) || byOrder(a, b))
+  .map(s => s.data)
+  .filter(s => s.level === 'primary' && TECH_MAP[s.name])
+  .map(s => TECH_MAP[s.name]))]
+  .slice(0, POSITIONS.length);
 
-    // Filter for primary skills in memory to avoid needing a composite index
-    const icons = [...new Set(snapshot.docs
-      .map(doc => doc.data())
-      .filter(s => s.level === 'primary' && TECH_MAP[s.name])
-      .map(s => TECH_MAP[s.name]))]
-      .slice(0, POSITIONS.length);
-
-    heroTech = icons.map((icon, index) => ({
-      icon,
-      ...POSITIONS[index],
-      delay: `${(index * 0.1).toFixed(1)}s`
-    }));
-  }
-} catch (error) {
-  console.error("Hero tech fetch failed:", error);
-}
+const heroTech = icons.map((icon, index) => ({
+  icon,
+  ...POSITIONS[index],
+  delay: `${(index * 0.1).toFixed(1)}s`
+}));
 ---
 
 <section id="hero" class="min-h-svh flex flex-col justify-center border-b border-system-border bg-obsidian pt-16">

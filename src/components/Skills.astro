@@ -1,36 +1,14 @@
 ---
-import { db } from '../lib/firebase/client';
-import { collection, getDocs, query, type DocumentData } from 'firebase/firestore';
+import { getCollection } from 'astro:content';
+import { byOrder } from '../lib/order';
 
-let allSkills: DocumentData[] = [];
-
-try {
-  if (import.meta.env.PUBLIC_FIREBASE_API_KEY) {
-    const skillsCol = collection(db, 'skills');
-    const skillsQuery = query(skillsCol);
-    const snapshot = await getDocs(skillsQuery);
-
-    if (!snapshot.empty) {
-      allSkills = snapshot.docs.map(doc => doc.data()).filter(s => s.name);
-
-      // Sort: Primary first, then Familiar, both alphabetical by name
-      allSkills.sort((a, b) => {
-        if (a.level === b.level) {
-          return String(a.name).localeCompare(String(b.name));
-        }
-        return a.level === 'primary' ? -1 : 1;
-      });
-    }
-  }
-} catch (error) {
-  console.error("Error fetching skills from Firestore:", error);
-}
+const allSkills = (await getCollection('skills')).sort(byOrder);
 
 const groups = [
   { key: 'languages', title: 'Languages_Core', stagger: 'stagger-1' },
   { key: 'frameworks', title: 'Framework_Runtime', stagger: 'stagger-2' },
   { key: 'tools', title: 'Tools_And_Protocols', stagger: 'stagger-3' }
-].map((g) => ({ ...g, skills: allSkills.filter((s) => s.category === g.key) })).filter((g) => g.skills.length > 0);
+].map((g) => ({ ...g, skills: allSkills.filter((s) => s.data.group === g.key) })).filter((g) => g.skills.length > 0);
 ---
 
 <section id="skills" class="lg:min-h-[calc(100svh-4rem-30px)] flex flex-col justify-center border-b border-system-border bg-obsidian">
@@ -60,11 +38,11 @@ const groups = [
                 {group.skills.map((skill) => (
                   <li class="group flex flex-col gap-1.5">
                     <div class="flex justify-between items-baseline gap-3 text-sm">
-                      <span class="text-text-muted group-hover:text-binary-green transition-colors min-w-0 [overflow-wrap:break-word]">{skill.name}</span>
-                      <span class={`text-xs uppercase font-bold shrink-0 ${skill.level === 'primary' ? 'text-binary-green' : 'text-text-dim'}`}>{skill.level}</span>
+                      <span class="text-text-muted group-hover:text-binary-green transition-colors min-w-0 [overflow-wrap:break-word]">{skill.data.name}</span>
+                      <span class={`text-xs uppercase font-bold shrink-0 ${skill.data.level === 'primary' ? 'text-binary-green' : 'text-text-dim'}`}>{skill.data.level}</span>
                     </div>
                     <div class="h-1 w-full bg-layer-2 border border-system-border overflow-hidden" aria-hidden="true">
-                      <div class={`skill-bar h-full origin-left transition-transform duration-1000 ease-out ${skill.level === 'primary' ? 'bg-binary-green' : 'bg-text-dim/50'}`} style={`--level: ${skill.level === 'primary' ? 1 : 0.5}`}></div>
+                      <div class={`skill-bar h-full origin-left transition-transform duration-1000 ease-out ${skill.data.level === 'primary' ? 'bg-binary-green' : 'bg-text-dim/50'}`} style={`--level: ${skill.data.level === 'primary' ? 1 : 0.5}`}></div>
                     </div>
                   </li>
                 ))}
